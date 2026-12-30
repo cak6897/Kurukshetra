@@ -16,13 +16,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.kurukshetra.game.Auth
 import com.kurukshetra.game.ui.BattleScreen
 import com.kurukshetra.game.ui.CharacterSelectScreen
 import com.kurukshetra.game.ui.DayCompleteScreen
 import com.kurukshetra.game.ui.DayMapScreen
+import com.kurukshetra.game.ui.ForgotPasswordScreen
 import com.kurukshetra.game.ui.HallOfFameScreen
 import com.kurukshetra.game.ui.LeaderboardEntry
+import com.kurukshetra.game.ui.LoginScreen
 import com.kurukshetra.game.ui.PaywallScreen
+import com.kurukshetra.game.ui.RegisterScreen
 import com.kurukshetra.game.ui.VictoryScreen
 import com.kurukshetra.game.ui.WelcomeScreen
 
@@ -60,7 +64,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class AppScreen { HALL_OF_FAME, WELCOME, PAYWALL, CHARACTER_SELECT, MAP, BATTLE, DAY_COMPLETE, VICTORY }
+private enum class AppScreen { LOGIN, REGISTER, FORGOT, HALL_OF_FAME, WELCOME, PAYWALL, CHARACTER_SELECT, MAP, BATTLE, DAY_COMPLETE, VICTORY }
 
 // --------------------------------------------------- Leaderboard (top 5)
 
@@ -95,8 +99,17 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
     val prefs = remember { ctx.getSharedPreferences("kk_progress", Context.MODE_PRIVATE) }
     val hallPrefs = remember { ctx.getSharedPreferences("kk_leaderboard", Context.MODE_PRIVATE) }
 
-    // Hall of Fame is shown once per launch (login time), never auto-shown again.
-    var screen by remember { mutableStateOf(AppScreen.HALL_OF_FAME) }
+    // Account gate first: register on a fresh install, sign in otherwise.
+    // After sign-in, the Hall of Fame is shown once per launch (login time).
+    var screen by remember {
+        mutableStateOf(
+            when {
+                !Auth.hasAccount(ctx) -> AppScreen.REGISTER
+                !Auth.isLoggedIn(ctx) -> AppScreen.LOGIN
+                else -> AppScreen.HALL_OF_FAME
+            }
+        )
+    }
     var maxUnlocked by remember { mutableIntStateOf(prefs.getInt("max_unlocked", 0)) }
     var banked by remember { mutableIntStateOf(prefs.getInt("banked", 0)) }
     var warriorName by remember { mutableStateOf(prefs.getString("warrior", null)) }
@@ -116,6 +129,24 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
     }
 
     when (screen) {
+        // Fresh install: create the device account (email + password + a
+        // security question for lost-password recovery).
+        AppScreen.REGISTER -> RegisterScreen(
+            onRegistered = { screen = AppScreen.HALL_OF_FAME },
+            onGoLogin = { screen = AppScreen.LOGIN },
+        )
+
+        AppScreen.LOGIN -> LoginScreen(
+            onLoggedIn = { screen = AppScreen.HALL_OF_FAME },
+            onForgot = { screen = AppScreen.FORGOT },
+            onGoRegister = { screen = AppScreen.REGISTER },
+        )
+
+        AppScreen.FORGOT -> ForgotPasswordScreen(
+            onDone = { screen = AppScreen.LOGIN },
+            onBack = { screen = AppScreen.LOGIN },
+        )
+
         // Login-time screen: the top 5 of all ages, shown once per launch.
         AppScreen.HALL_OF_FAME -> HallOfFameScreen(
             entries = leaderboard,
@@ -123,8 +154,9 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
         )
 
         AppScreen.WELCOME -> WelcomeScreen(
-            onPlayFree = { screen = AppScreen.CHARACTER_SELECT },
-            onSubscribe = { screen = AppScreen.PAYWALL },
+            entitled = entitled,
+            onPlay = { screen = AppScreen.CHARACTER_SELECT },
+            onBuy = { screen = AppScreen.PAYWALL },
         )
 
         AppScreen.PAYWALL -> PaywallScreen(
@@ -161,8 +193,12 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
                 }
                 screen = AppScreen.BATTLE
             },
-            onSubscribe = { screen = AppScreen.PAYWALL },
+            onBuy = { screen = AppScreen.PAYWALL },
             onChangeWarrior = { screen = AppScreen.CHARACTER_SELECT },
+            onSignOut = {
+                Auth.signOut(ctx)
+                screen = AppScreen.LOGIN
+            },
         )
 
         AppScreen.BATTLE -> {

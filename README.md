@@ -105,15 +105,30 @@ every survivor — the later the fall, the higher the ceiling:
 face-down card, read the reveal) ≈ **6 hours of play**, naturally split across
 18 war-day sittings of ≈ 20 minutes each.
 
-## Revenue: weekly subscription (₹29/week)
+## Revenue: lifetime unlock (₹299, one-time)
 
-- Day 1 is free; Days 2–18 require an active subscription.
-- Product ID: `kurukshetra_weekly_29` — **Subscription, auto-renewing,
-  weekly base plan, ₹29**. Create it in Play Console → Monetize → Products →
-  Subscriptions before releasing.
+- **No free look.** The full 18-day war — every day, every commander — is
+  unlocked by a single ₹299 purchase. Nothing renews, nothing expires.
+- Product ID: `kurukshetra_lifetime_299` — **In-app product (one-time
+  purchase, non-consumable), ₹299**. Create it in Play Console → Monetize →
+  Products → In-app products before releasing. (The old weekly subscription
+  `kurukshetra_weekly_29` is retired; no migration is needed — existing
+  subscribers retain access through Play until their period lapses.)
 - Purchases are acknowledged and re-verified on every app resume
   (`BillingManager.checkEntitlement()`); entitlement is authoritative from
   Google Play, with a cached flag for offline starts.
+
+## Player accounts (device-local)
+
+- On first launch the player **creates an account**: email, password (min 6
+  characters), and a security question + answer.
+- Passwords are **never stored** — only a PBKDF2 hash (120,000 rounds,
+  per-account random salt). The account lives entirely on the device; no
+  server, no network, nothing leaves the phone.
+- **Lost password:** the "Forgot password?" flow verifies the registered
+  email (step 1) and the security answer (step 2), then sets a new password.
+- A session persists across launches until the player taps **Sign out** on
+  the day map.
 
 ## AI-generated scene images
 

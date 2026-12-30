@@ -18,15 +18,16 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 
 /**
- * Weekly subscription (₹29/week) via Google Play Billing.
+ * LIFETIME unlock (₹299, one-time) via Google Play Billing.
  *
  * Product setup required in Play Console (see README):
- *   Product ID : kurukshetra_weekly_29
- *   Type       : Subscription (auto-renewing)
- *   Base plan  : weekly, ₹29
- *   Offer      : none required
+ *   Product ID : kurukshetra_lifetime_299
+ *   Type       : In-app product (one-time purchase, non-consumable)
+ *   Price      : ₹299
  *
- * Day 1 of the war is free; Days 2–18 require an active subscription.
+ * No free look: the full 18-day war — every day, every commander — is
+ * unlocked by this single purchase and never expires. There is no
+ * subscription and nothing renews.
  */
 class BillingManager(
     private val context: Context,
@@ -34,7 +35,7 @@ class BillingManager(
 ) : PurchasesUpdatedListener {
 
     companion object {
-        const val WEEKLY_SUB_ID = "kurukshetra_weekly_29"
+        const val LIFETIME_IAP_ID = "kurukshetra_lifetime_299"
         private const val PREFS = "kk_billing"
         private const val KEY_ENTITLED = "entitled"
     }
@@ -73,8 +74,8 @@ class BillingManager(
             .setProductList(
                 listOf(
                     QueryProductDetailsParams.Product.newBuilder()
-                        .setProductId(WEEKLY_SUB_ID)
-                        .setProductType(BillingClient.ProductType.SUBS)
+                        .setProductId(LIFETIME_IAP_ID)
+                        .setProductType(BillingClient.ProductType.INAPP)
                         .build()
                 )
             )
@@ -86,10 +87,10 @@ class BillingManager(
         }
     }
 
-    /** Re-query Play for the live subscription state (authoritative). */
+    /** Re-query Play for the live purchase state (authoritative). */
     fun checkEntitlement() {
         billingClient.queryPurchasesAsync(
-            QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+            QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()
         ) { result, purchases ->
             val entitled = result.responseCode == BillingClient.BillingResponseCode.OK &&
                 purchases.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }
@@ -107,17 +108,14 @@ class BillingManager(
             }
     }
 
-    /** Launch Play's subscription checkout for the weekly plan. */
-    fun launchWeeklyCheckout(activity: Activity): Boolean {
+    /** Launch Play's one-time purchase checkout for the lifetime unlock. */
+    fun launchLifetimeCheckout(activity: Activity): Boolean {
         val details = productDetails ?: return false
-        val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            ?: return false
         val flow = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(
                 listOf(
                     BillingFlowParams.ProductDetailsParams.newBuilder()
                         .setProductDetails(details)
-                        .setOfferToken(offerToken)
                         .build()
                 )
             )
@@ -129,7 +127,7 @@ class BillingManager(
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
         if (result.responseCode != BillingClient.BillingResponseCode.OK || purchases == null) return
         val entitled = purchases.any {
-            it.products.contains(WEEKLY_SUB_ID) && it.purchaseState == Purchase.PurchaseState.PURCHASED
+            it.products.contains(LIFETIME_IAP_ID) && it.purchaseState == Purchase.PurchaseState.PURCHASED
         }
         if (entitled) {
             setEntitled(true)

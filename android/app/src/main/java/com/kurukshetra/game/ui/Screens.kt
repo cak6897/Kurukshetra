@@ -218,7 +218,7 @@ fun CharacterSelectScreen(currentName: String?, onConfirm: (Warrior) -> Unit, on
 // ---------------------------------------------------------------- Welcome
 
 @Composable
-fun WelcomeScreen(onPlayFree: () -> Unit, onSubscribe: () -> Unit) {
+fun WelcomeScreen(entitled: Boolean, onPlay: () -> Unit, onBuy: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -249,17 +249,26 @@ fun WelcomeScreen(onPlayFree: () -> Unit, onSubscribe: () -> Unit) {
             }
         }
         Spacer(Modifier.height(20.dp))
-        Button(
-            onClick = onPlayFree,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = WarGold),
-        ) { Text("Begin — Day 1 (Free)", color = WarInk, fontSize = 16.sp) }
-        Spacer(Modifier.height(10.dp))
-        Button(
-            onClick = onSubscribe,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0x33FFFFFF)),
-        ) { Text("Unlock all 18 Days — ₹29 / week", color = WarCream, fontSize = 15.sp) }
+        if (entitled) {
+            Button(
+                onClick = onPlay,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = WarGold),
+            ) { Text("⚔️ Enter the battlefield", color = WarInk, fontSize = 16.sp) }
+            Spacer(Modifier.height(6.dp))
+            Text("Lifetime warrior — the whole 18-day war is yours, forever.", color = WarSaffron, fontSize = 12.sp)
+        } else {
+            Button(
+                onClick = onBuy,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = WarGold),
+            ) { Text("Buy once — ₹299 (lifetime)", color = WarInk, fontSize = 16.sp) }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "One purchase unlocks all 18 days and all 25 commanders — no renewals, no subscriptions, yours forever.",
+                color = WarCream, fontSize = 12.sp, textAlign = TextAlign.Center,
+            )
+        }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -289,24 +298,24 @@ fun PaywallScreen(
         Text("Unlock the Full War", color = WarGold, fontSize = 24.sp, fontWeight = FontWeight.Black)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Days 2–18 of the great war, for all 25 commanders. One weekly subscription — ₹29 per week, auto-renewing. Cancel anytime from Play.",
+            "All 18 days of the great war, for all 25 commanders. One payment — ₹299, once — and the war is yours for life. Nothing renews, nothing expires.",
             color = WarCream, fontSize = 14.sp, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(20.dp))
         Button(
             onClick = {
                 if (billing == null || !billing.available) {
-                    msg = "Google Play Billing is not available on this device/account. Subscriptions unlock in the Play Store build."
+                    msg = "Google Play Billing is not available on this device/account. The lifetime unlock is available in the Play Store build."
                 } else {
                     val a = activity
-                    if (a != null && !billing.launchWeeklyCheckout(a)) {
+                    if (a != null && !billing.launchLifetimeCheckout(a)) {
                         msg = "Could not start checkout — try again."
                     }
                 }
             },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = WarGold),
-        ) { Text("Subscribe — ₹29 / week", color = WarInk, fontSize = 16.sp) }
+        ) { Text("Buy once — ₹299 (lifetime)", color = WarInk, fontSize = 16.sp) }
         Spacer(Modifier.height(10.dp))
         TextButton(onClick = onBack) { Text("Back", color = WarCream) }
         msg?.let {
@@ -326,8 +335,9 @@ fun DayMapScreen(
     totalScore: Int,
     entitled: Boolean,
     onDay: (Int) -> Unit,
-    onSubscribe: () -> Unit,
+    onBuy: () -> Unit,
     onChangeWarrior: () -> Unit,
+    onSignOut: () -> Unit,
 ) {
     Column(
         Modifier
@@ -344,14 +354,14 @@ fun DayMapScreen(
             Text("🛡️ Change commander (points are kept)", color = WarSaffron, fontSize = 12.sp)
         }
         if (!entitled) {
-            TextButton(onClick = onSubscribe) {
-                Text("🔒 Days 2–18 — subscribe ₹29/week", color = WarSaffron, fontSize = 13.sp)
+            TextButton(onClick = onBuy) {
+                Text("🔓 Unlock the whole war — ₹299, once, forever", color = WarSaffron, fontSize = 13.sp)
             }
         }
         Spacer(Modifier.height(4.dp))
         GameData.days.forEachIndexed { index, day ->
             val fateLocked = fallsOnDay != null && index + 1 > fallsOnDay
-            val locked = fateLocked || index > maxUnlocked || (index > 0 && !entitled)
+            val locked = fateLocked || index > maxUnlocked
             val playable = index <= maxUnlocked && !fateLocked
             Card(
                 Modifier
@@ -384,6 +394,10 @@ fun DayMapScreen(
             }
         }
         Spacer(Modifier.height(20.dp))
+        TextButton(onClick = onSignOut) {
+            Text("Sign out", color = Color(0xFFB0A8A0), fontSize = 12.sp)
+        }
+        Spacer(Modifier.height(12.dp))
     }
 }
 
