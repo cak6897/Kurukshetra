@@ -2869,13 +2869,20 @@ object GameData {
         )),
     )
 
+    // Memoized per commander: the computation walks up to 432 scenes × the
+    // commander's whole arsenal, and callers (character select, victory
+    // screen) recompute it on every recomposition otherwise.
+    private val maxPossibleCache = HashMap<String, Int>()
+
     /** The greatest score this commander can reach across the days fate allows them. */
     fun maxPossibleFor(warrior: Warrior): Int =
-        days.take(warrior.fallsOnDay ?: days.size).sumOf { day ->
-            day.scenes.sumOf { scene ->
-                warrior.weapons.map { Armory.of(it) }
-                    .filter { it.category == scene.required }
-                    .maxOf { it.points }
+        maxPossibleCache.getOrPut(warrior.name) {
+            days.take(warrior.fallsOnDay ?: days.size).sumOf { day ->
+                day.scenes.sumOf { scene ->
+                    warrior.weapons.map { Armory.of(it) }
+                        .filter { it.category == scene.required }
+                        .maxOf { it.points }
+                }
             }
         }
 }

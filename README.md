@@ -222,6 +222,29 @@ Every scene now plays with a complete audio bed — all sounds are bundled in
 - **The quiver stays blind everywhere:** character select shows only the
   weapon count — names are never revealed, in or out of battle.
 
+## Hardening & polish (v1.10.0)
+
+- **One mute toggle, everywhere in sync:** the 🔊/🔇 state is a single
+  Compose-observable in `GameAudio`, so the map header, the settings dialog,
+  and the battle header can never disagree. Unmuting on the battlefield now
+  brings the ambience loop straight back (previously it stayed silent until
+  the day was re-entered).
+- **Auth off the main thread:** the 120,000-round PBKDF2 hashing runs on
+  `Dispatchers.Default` behind a busy state — no more UI jank (or ANR risk)
+  on register, sign-in, and password reset.
+- **Brute-force lockout:** 5 failed password or security-answer attempts
+  lock sign-in and recovery for 30 seconds (device-local, no network).
+- **Billing hardened:** the entitlement query is scoped to the
+  `kurukshetra_lifetime_299` product only (no other in-app purchase can
+  unlock the war), and the client auto-reconnects after Play drops the
+  billing service — the paywall no longer stays broken until app restart.
+- **No leaked sockets:** scene-art downloads release the connection and
+  stream on every path, success or failure.
+- **Peak-glory memoized:** `maxPossibleFor` (a walk over up to 432 scenes ×
+  the arsenal) is computed once per commander, not on every recomposition.
+- **Accessibility & input:** locked and fate-locked day cards are properly
+  disabled (not silent no-ops) and the sound toggle carries a spoken label.
+
 ## Build
 
 ```bash

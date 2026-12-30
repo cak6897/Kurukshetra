@@ -68,20 +68,22 @@ fun SceneArt(day: Int, sceneIndex: Int, arjunaLabel: String, opponentLabel: Stri
                 // 2) network, then cache
                 val url = URL("${BuildConfig.IMAGE_BASE_URL}/day${day}_scene${sceneIndex}.jpg")
                 val conn = url.openConnection() as HttpURLConnection
-                conn.connectTimeout = 4000
-                conn.readTimeout = 6000
-                conn.connect()
-                if (conn.responseCode == 200) {
-                    val bmp = BitmapFactory.decodeStream(conn.inputStream)
-                    if (bmp != null) {
-                        remote = bmp
-                        cacheFile.parentFile?.mkdirs()
-                        FileOutputStream(cacheFile).use { out ->
-                            bmp.compress(Bitmap.CompressFormat.JPEG, 80, out)
+                try {
+                    conn.connectTimeout = 4000
+                    conn.readTimeout = 6000
+                    if (conn.responseCode == 200) {
+                        val bmp = conn.inputStream.use { BitmapFactory.decodeStream(it) }
+                        if (bmp != null) {
+                            remote = bmp
+                            cacheFile.parentFile?.mkdirs()
+                            FileOutputStream(cacheFile).use { out ->
+                                bmp.compress(Bitmap.CompressFormat.JPEG, 80, out)
+                            }
                         }
                     }
+                } finally {
+                    conn.disconnect() // the socket is released on every path, success or not
                 }
-                conn.disconnect()
             } catch (_: Exception) { /* fall back to procedural art */ }
         }
     }
