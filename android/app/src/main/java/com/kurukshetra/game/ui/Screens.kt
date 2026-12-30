@@ -508,7 +508,7 @@ fun BattleScreen(
                 SceneArt(
                     day = day.day,
                     sceneIndex = engine.sceneIndex,
-                    arjunaLabel = engine.warrior.name,
+                    warriorLabel = engine.warrior.name,
                     opponentLabel = scene.opponent,
                     opponentSymbol = scene.opponentSymbol,
                 )

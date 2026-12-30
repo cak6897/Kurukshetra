@@ -134,8 +134,8 @@ object GameAudio {
             else -> "amb_night"
         }
         if (!soundOn) return
-        audioManager?.requestAudioFocus(focusRequest!!)
         val id = sounds[name] ?: return
+        audioManager?.requestAudioFocus(focusRequest!!)
         ambientStream = pool?.play(id, 0.45f, 0.45f, 0, -1, 1f) ?: 0
     }
 

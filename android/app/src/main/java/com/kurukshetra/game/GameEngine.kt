@@ -63,6 +63,7 @@ class GameEngine(val warrior: Warrior) {
      */
     fun draw(weapon: Weapon) {
         if (phase != Phase.SCENE) return
+        if (!owned(weapon.id)) return // only cards from the live arsenal can be drawn
         lastDrawn = weapon
         if (weapon.category == scene.required) {
             // +weapon complexity points, and the weapon returns to (or stays in) the arsenal.
@@ -81,6 +82,7 @@ class GameEngine(val warrior: Warrior) {
     /** Continue after a wrong draw — without the lost weapon. */
     fun continueWithoutWeapon() {
         lastWrong = null
+        lastDrawn = null
         phase = Phase.SCENE
     }
 
@@ -134,9 +136,12 @@ class GameEngine(val warrior: Warrior) {
         phase = Phase.SCENE
     }
 
-    /** Enter a specific day (0-based) fresh, with the full arsenal. */
+    /** Enter a specific day (0-based) fresh, with the full arsenal.
+     *  Clamped to the commander's fate day — a commander can never be
+     *  placed beyond the day the epic ordains their end. */
     fun restoreAt(dayIdx: Int) {
-        dayIndex = dayIdx.coerceIn(0, GameData.days.size - 1)
+        val lastPlayable = warrior.fallsOnDay?.let { it - 1 } ?: (GameData.days.size - 1)
+        dayIndex = dayIdx.coerceIn(0, lastPlayable.coerceAtMost(GameData.days.size - 1))
         dayScore = 0
         sceneIndex = 0
         lastDrawn = null
@@ -175,13 +180,13 @@ class GameEngine(val warrior: Warrior) {
         val bs = p[3].toIntOrNull() ?: return false
         val flags = p[4].split(",")
         if (flags.size != warrior.weapons.size) return false
-        val day = d.coerceIn(0, GameData.days.size - 1)
-        if (warrior.fallsOnDay != null && day + 1 > warrior.fallsOnDay) return false
-        val scIdx = sc.coerceIn(0, GameData.days[day].scenes.size - 1)
+        if (d !in 0 until GameData.days.size) return false
+        if (warrior.fallsOnDay != null && d + 1 > warrior.fallsOnDay) return false
+        if (sc !in 0 until GameData.days[d].scenes.size) return false
         val kept = warrior.weapons.filterIndexed { i, _ -> flags[i] == "1" }
         if (kept.isEmpty()) return false // a disarmed snapshot is not a playable state
-        dayIndex = day
-        sceneIndex = scIdx
+        dayIndex = d
+        sceneIndex = sc
         dayScore = ds
         bankedScore = bs
         arsenal.clear()

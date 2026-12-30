@@ -93,8 +93,17 @@ class BillingManager(
         billingClient.queryPurchasesAsync(
             QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()
         ) { result, purchases ->
-            val entitled = result.responseCode == BillingClient.BillingResponseCode.OK &&
-                purchases.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+            if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                // Transient error (network, service disconnect) — keep the
+                // cached entitlement. The authoritative state is re-queried
+                // on every resume; wiping the cache here would falsely
+                // lock out a paying player on a flaky connection.
+                return@queryPurchasesAsync
+            }
+            val entitled = purchases.any {
+                it.products.contains(LIFETIME_IAP_ID) &&
+                    it.purchaseState == Purchase.PurchaseState.PURCHASED
+            }
             setEntitled(entitled)
             if (entitled) acknowledgeAll(purchases)
         }

@@ -124,9 +124,10 @@ object Auth {
             return "The answer does not match — try again."
         }
         if (newPassword.length < 6) return "New password must be at least 6 characters."
+        val newSalt = newSalt()
         prefs(ctx).edit()
-            .putString("salt", salt)
-            .putString("hash", hash(newPassword, salt))
+            .putString("salt", newSalt)
+            .putString("hash", hash(newPassword, newSalt))
             .putBoolean("logged_in", true)
             .apply()
         return null

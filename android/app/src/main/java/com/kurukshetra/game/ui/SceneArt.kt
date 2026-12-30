@@ -39,7 +39,7 @@ import java.net.URL
  *  3. Procedural vivid fallback art so the game never shows a blank screen.
  */
 @Composable
-fun SceneArt(day: Int, sceneIndex: Int, arjunaLabel: String, opponentLabel: String, opponentSymbol: String) {
+fun SceneArt(day: Int, sceneIndex: Int, warriorLabel: String, opponentLabel: String, opponentSymbol: String) {
     val ctx = LocalContext.current
     val resId = remember(day, sceneIndex) {
         ctx.resources.getIdentifier("day${day}_scene${sceneIndex}", "drawable", ctx.packageName)
@@ -94,7 +94,7 @@ fun SceneArt(day: Int, sceneIndex: Int, arjunaLabel: String, opponentLabel: Stri
         )
         return
     }
-    ProceduralSceneArt(day, arjunaLabel, opponentLabel, opponentSymbol)
+    ProceduralSceneArt(day, warriorLabel, opponentLabel, opponentSymbol)
 }
 
 // Distinct vivid palette per day so every level feels like a new scene.
@@ -120,7 +120,7 @@ private val DAY_PALETTES = listOf(
 )
 
 @Composable
-private fun ProceduralSceneArt(day: Int, arjunaLabel: String, opponentLabel: String, opponentSymbol: String) {
+private fun ProceduralSceneArt(day: Int, warriorLabel: String, opponentLabel: String, opponentSymbol: String) {
     val palette = DAY_PALETTES[(day - 1).coerceIn(0, DAY_PALETTES.size - 1)]
     Box(
         modifier = Modifier
@@ -145,7 +145,7 @@ private fun ProceduralSceneArt(day: Int, arjunaLabel: String, opponentLabel: Str
             Text(opponentSymbol, fontSize = 48.sp)
             Spacer(Modifier.height(6.dp))
             Text(
-                "⚔️  ${arjunaLabel.uppercase()}  vs  $opponentLabel  ⚔️",
+                "⚔️  ${warriorLabel.uppercase()}  vs  $opponentLabel  ⚔️",
                 color = Color(0xFFFFF8E1),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,

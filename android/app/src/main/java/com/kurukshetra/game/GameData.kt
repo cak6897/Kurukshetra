@@ -302,7 +302,7 @@ object GameData {
                 "Correct kind! Fire bows only to water — Varuna's flood swallows it.",
             ),
             Scene(
-                "The Trigarta riders's guard advances in armour blessed with mortal prayers, and arrows ring off it.",
+                "The Trigarta riders' guard advances in armour blessed with mortal prayers, and arrows ring off it.",
                 "The Trigarta riders", "🐎",
                 Category.THUNDER, "VAJRA",
                 "Correct kind! Mortal blessings shatter before the thunderbolt's kind.",
@@ -320,10 +320,10 @@ object GameData {
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "A creeping fire set by The elephant corps runs toward the wounded and the bearers.",
+                "A creeping fire set by the elephant corps runs toward the wounded and the bearers.",
                 "The elephant corps", "🐘",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Ashwatthama hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
@@ -431,13 +431,13 @@ object GameData {
                 "Correct kind! Fire bows only to water — Varuna's flood swallows it.",
             ),
             Scene(
-                "The fire-brand archers comes on at the head of a fresh division, and the sky whitens with arrows from both sides.",
+                "The fire-brand archers come on at the head of a fresh division, and the sky whitens with arrows from both sides.",
                 "The fire-brand archers", "🔥",
                 Category.BOW, "VIJAYA",
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The smoke-wall sorcerers wheels for a full charge, testing the nerve of the front rank.",
+                "The smoke-wall sorcerers wheel for a full charge, testing the nerve of the front rank.",
                 "The smoke-wall sorcerers", "🌫️",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -449,13 +449,13 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "The fire-chariots rallies a faltering flank with shouting, drums, and one hard volley.",
+                "The fire-chariots rally a faltering flank with shouting, drums, and one hard volley.",
                 "The fire-chariots", "🛞",
                 Category.BOW, "GANDIVA",
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The Naga auxiliaries draws the Nagastra, and its venom gleams even at this distance.",
+                "The Naga auxiliaries draw the Nagastra, and its venom gleams even at this distance.",
                 "The Naga auxiliaries", "🐍",
                 Category.SERPENT, "NAGASTRA",
                 "Correct kind! Serpent answers serpent — the serpent-weapon drinks the venom mid-air.",
@@ -467,7 +467,7 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "The Kamboja outriders hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
+                "The Kamboja outriders hurl the Shakti — the spear of certain death — and its shadow crosses your rail.",
                 "The Kamboja outriders", "🐺",
                 Category.CERTAIN, "SHAKTI",
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
@@ -491,13 +491,13 @@ object GameData {
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "A mace-line of The iron-cart barricade's strongest holds the gate like iron posts.",
+                "A mace-line of the iron-cart barricade's strongest holds the gate like iron posts.",
                 "The iron-cart barricade", "🪵",
                 Category.THUNDER, "GADA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "The Madra mace-bearers drives straight for the army's great banner.",
+                "The Madra mace-bearers drive straight for the army's great banner.",
                 "The Madra mace-bearers", "🔨",
                 Category.BOW, "GANDIVA",
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
@@ -512,7 +512,7 @@ object GameData {
                 "A creeping fire set by Kritavarma runs toward the wounded and the bearers.",
                 "Kritavarma", "🔵",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
         )),
 
@@ -572,13 +572,13 @@ object GameData {
                 "Correct kind! Armoured mace-men are met with crushing force of the same kind — thunder answers thunder.",
             ),
             Scene(
-                "Sorcerers serving The crescent assault raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the crescent assault raise a fog in which friends wear the faces of enemies.",
                 "The crescent assault", "⚔️",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "The flaming carts's maya multiplies one division into ten, charging from every side at once.",
+                "The flaming carts' maya multiplies one division into ten, charging from every side at once.",
                 "The flaming carts", "🔥",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Smoke, fog, and dust all answer to the wind-weapon.",
@@ -620,7 +620,7 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The serpent-charmers's fire-priests loose the Agneyastra low across the grass.",
+                "The serpent-charmers' fire-priests loose the Agneyastra low across the grass.",
                 "The serpent-charmers", "🐍",
                 Category.WATER, "VARUNASTRA",
                 "Correct kind! Fire bows only to water — Varuna's flood swallows it.",
@@ -638,7 +638,7 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "The cyclone sorcerers shelters behind a palisade of fresh-cut logs lashed with wet hide.",
+                "The cyclone sorcerers shelter behind a palisade of fresh-cut logs lashed with wet hide.",
                 "The cyclone sorcerers", "🌪️",
                 Category.FIRE, "AGNEYASTRA",
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
@@ -653,7 +653,7 @@ object GameData {
                 "A creeping fire set by Ashwatthama runs toward the wounded and the bearers.",
                 "Ashwatthama", "💎",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Shalya hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
@@ -725,13 +725,13 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The smoke-powder archers wheels for a full charge, testing the nerve of the front rank.",
+                "The smoke-powder archers wheel for a full charge, testing the nerve of the front rank.",
                 "The smoke-powder archers", "💨",
                 Category.BOW, "VIJAYA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "The fire-chariots holds a ridge of broken chariots and dares your line to advance.",
+                "The fire-chariots hold a ridge of broken chariots and dares your line to advance.",
                 "The fire-chariots", "🛞",
                 Category.BOW, "SARANGA",
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
@@ -755,7 +755,7 @@ object GameData {
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "The galloper volleys draws the Nagastra, and its venom gleams even at this distance.",
+                "The galloper volleys draw the Nagastra, and its venom gleams even at this distance.",
                 "The galloper volleys", "🎯",
                 Category.SERPENT, "NAGASTRA",
                 "Correct kind! Serpent answers serpent — the serpent-weapon drinks the venom mid-air.",
@@ -767,10 +767,10 @@ object GameData {
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
             ),
             Scene(
-                "A creeping fire set by The plate-armoured right runs toward the wounded and the bearers.",
+                "A creeping fire set by the plate-armoured right runs toward the wounded and the bearers.",
                 "The plate-armoured right", "🛡️",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "The best archers of Duryodhana blank the noon sky with a standing volley.",
@@ -896,13 +896,13 @@ object GameData {
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
             ),
             Scene(
-                "A mace-line of The sorcerers' fog's strongest holds the gate like iron posts.",
+                "A mace-line of the sorcerers' fog's strongest holds the gate like iron posts.",
                 "The sorcerers' fog", "🌫️",
                 Category.THUNDER, "GADA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "Sorcerers serving The burning reed-beds raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the burning reed-beds raise a fog in which friends wear the faces of enemies.",
                 "The burning reed-beds", "🌾",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -920,7 +920,7 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "The Trigarta horse-archers rallies a faltering flank with shouting, drums, and one hard volley.",
+                "The Trigarta horse-archers rally a faltering flank with shouting, drums, and one hard volley.",
                 "The Trigarta horse-archers", "🐎",
                 Category.BOW, "VIJAYA",
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
@@ -941,7 +941,7 @@ object GameData {
                 "A creeping fire set by Duryodhana runs toward the wounded and the bearers.",
                 "Duryodhana", "👑",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "The fire-priest ring drives straight for the army's great banner.",
@@ -1025,19 +1025,19 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The flanking riders wheels for a full charge, testing the nerve of the front rank.",
+                "The flanking riders wheel for a full charge, testing the nerve of the front rank.",
                 "The flanking riders", "🐎",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "Sorcerers serving The burning ford raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the burning ford raise a fog in which friends wear the faces of enemies.",
                 "The burning ford", "🌊",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "The plate-sheathed elephants holds a ridge of broken chariots and dares your line to advance.",
+                "The plate-sheathed elephants hold a ridge of broken chariots and dares your line to advance.",
                 "The plate-sheathed elephants", "🛡️",
                 Category.BOW, "GANDIVA",
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
@@ -1073,7 +1073,7 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "The best archers of The maya-veil blank the noon sky with a standing volley.",
+                "The best archers of the maya-veil blank the noon sky with a standing volley.",
                 "The maya-veil", "🌫️",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -1094,7 +1094,7 @@ object GameData {
                 "A creeping fire set by Vrishasena runs toward the wounded and the bearers.",
                 "Vrishasena", "🐎",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "A mace-line of Shalya's strongest holds the gate like iron posts.",
@@ -1220,7 +1220,7 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "The Kamboja horse-archers rallies a faltering flank with shouting, drums, and one hard volley.",
+                "The Kamboja horse-archers rally a faltering flank with shouting, drums, and one hard volley.",
                 "The Kamboja horse-archers", "🐺",
                 Category.BOW, "SARANGA",
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
@@ -1232,7 +1232,7 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "The rearguard volleys drives straight for the army's great banner.",
+                "The rearguard volleys drive straight for the army's great banner.",
                 "The rearguard volleys", "🎯",
                 Category.BOW, "GANDIVA",
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
@@ -1244,10 +1244,10 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "A creeping fire set by The iron-shod mace-line runs toward the wounded and the bearers.",
+                "A creeping fire set by the iron-shod mace-line runs toward the wounded and the bearers.",
                 "The iron-shod mace-line", "🔨",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
         )),
 
@@ -1307,7 +1307,7 @@ object GameData {
                 "Correct kind! A never-failing dart is met by the same certain kind — the appointed moment belongs to you.",
             ),
             Scene(
-                "Sorcerers serving The burning naphtha raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the burning naphtha raise a fog in which friends wear the faces of enemies.",
                 "The burning naphtha", "🏺",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -1355,13 +1355,13 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "A creeping fire set by The howdah volleys runs toward the wounded and the bearers.",
+                "A creeping fire set by the howdah volleys runs toward the wounded and the bearers.",
                 "The howdah volleys", "🐘",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
-                "The best archers of The never-failing missile blank the noon sky with a standing volley.",
+                "The best archers of the never-failing missile blank the noon sky with a standing volley.",
                 "The never-failing missile", "🎯",
                 Category.BOW, "VIJAYA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -1379,7 +1379,7 @@ object GameData {
                 "Correct kind! Mortal blessings shatter before the thunderbolt's kind.",
             ),
             Scene(
-                "A mace-line of The dust-storm's strongest holds the gate like iron posts.",
+                "A mace-line of the dust-storm's strongest holds the gate like iron posts.",
                 "The dust-storm", "🌪️",
                 Category.THUNDER, "VAJRA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
@@ -1466,7 +1466,7 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "Sorcerers serving The venom-arrows raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the venom-arrows raise a fog in which friends wear the faces of enemies.",
                 "The venom-arrows", "🐍",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -1496,7 +1496,7 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "A mace-line of The princes' plates's strongest holds the gate like iron posts.",
+                "A mace-line of the princes' plates' strongest holds the gate like iron posts.",
                 "The princes' plates", "🛡️",
                 Category.THUNDER, "GADA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
@@ -1526,7 +1526,7 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "The best archers of The dust-devil of maya blank the noon sky with a standing volley.",
+                "The best archers of the dust-devil of maya blank the noon sky with a standing volley.",
                 "The dust-devil of maya", "🌪️",
                 Category.BOW, "GANDIVA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -1535,7 +1535,7 @@ object GameData {
                 "A creeping fire set by Bhishma runs toward the wounded and the bearers.",
                 "Bhishma", "👴",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Vikarna drives straight for the army's great banner.",
@@ -1649,13 +1649,13 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "Sorcerers serving The grandsire's missile raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the grandsire's missile raise a fog in which friends wear the faces of enemies.",
                 "The grandsire's missile", "🎯",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
             ),
             Scene(
-                "The best archers of The drifts of smoke blank the noon sky with a standing volley.",
+                "The best archers of the drifts of smoke blank the noon sky with a standing volley.",
                 "The drifts of smoke", "🌫️",
                 Category.BOW, "VIJAYA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -1667,10 +1667,10 @@ object GameData {
                 "Correct kind! Smoke, fog, and dust all answer to the wind-weapon.",
             ),
             Scene(
-                "A creeping fire set by The vengeance-volley runs toward the wounded and the bearers.",
+                "A creeping fire set by the vengeance-volley runs toward the wounded and the bearers.",
                 "The vengeance-volley", "🎯",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Drona drives straight for the army's great banner.",
@@ -1754,7 +1754,7 @@ object GameData {
                 "Correct kind! Mortal blessings shatter before the thunderbolt's kind.",
             ),
             Scene(
-                "Sorcerers serving The singing second wave raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the singing second wave raise a fog in which friends wear the faces of enemies.",
                 "The singing second wave", "🎵",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -1784,7 +1784,7 @@ object GameData {
                 "Correct kind! Smoke, fog, and dust all answer to the wind-weapon.",
             ),
             Scene(
-                "The sworn elephants draws the Nagastra, and its venom gleams even at this distance.",
+                "The sworn elephants draw the Nagastra, and its venom gleams even at this distance.",
                 "The sworn elephants", "🐘",
                 Category.SERPENT, "NAGASTRA",
                 "Correct kind! Serpent answers serpent — the serpent-weapon drinks the venom mid-air.",
@@ -1808,7 +1808,7 @@ object GameData {
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
             ),
             Scene(
-                "The mirror-armies holds a ridge of broken chariots and dares your line to advance.",
+                "The mirror-armies hold a ridge of broken chariots and dares your line to advance.",
                 "The mirror-armies", "👥",
                 Category.BOW, "SARANGA",
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
@@ -1826,10 +1826,10 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "A creeping fire set by The vow-bound skirmishers runs toward the wounded and the bearers.",
+                "A creeping fire set by the vow-bound skirmishers runs toward the wounded and the bearers.",
                 "The vow-bound skirmishers", "🎯",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Shalya drives straight for the army's great banner.",
@@ -1907,7 +1907,7 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The rolling burning wagons wheels for a full charge, testing the nerve of the front rank.",
+                "The rolling burning wagons wheel for a full charge, testing the nerve of the front rank.",
                 "The rolling burning wagons", "🔥",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -1949,16 +1949,16 @@ object GameData {
                 "Correct kind! Mortal blessings shatter before the thunderbolt's kind.",
             ),
             Scene(
-                "The best archers of The last stand at the chariots blank the noon sky with a standing volley.",
+                "The best archers of the last stand at the chariots blank the noon sky with a standing volley.",
                 "The last stand at the chariots", "🛞",
                 Category.BOW, "VIJAYA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "A creeping fire set by The ash-fog sorcerers runs toward the wounded and the bearers.",
+                "A creeping fire set by the ash-fog sorcerers runs toward the wounded and the bearers.",
                 "The ash-fog sorcerers", "🌫️",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Karna drives straight for the army's great banner.",
@@ -2108,13 +2108,13 @@ object GameData {
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "The six armies hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
+                "The six armies hurl the Shakti — the spear of certain death — and its shadow crosses your rail.",
                 "The six armies", "⚔️",
                 Category.CERTAIN, "SHAKTI",
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "The best archers of The sun-sprint volleys blank the noon sky with a standing volley.",
+                "The best archers of the sun-sprint volleys blank the noon sky with a standing volley.",
                 "The sun-sprint volleys", "🎯",
                 Category.BOW, "GANDIVA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -2129,7 +2129,7 @@ object GameData {
                 "A creeping fire set by Ashwatthama runs toward the wounded and the bearers.",
                 "Ashwatthama", "💎",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
         )),
 
@@ -2201,7 +2201,7 @@ object GameData {
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
             ),
             Scene(
-                "The burning woods shelters behind a palisade of fresh-cut logs lashed with wet hide.",
+                "The burning woods shelter behind a palisade of fresh-cut logs lashed with wet hide.",
                 "The burning woods", "🌲",
                 Category.FIRE, "AGNEYASTRA",
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
@@ -2225,10 +2225,10 @@ object GameData {
                 "Correct kind! Fire bows only to water — Varuna's flood swallows it.",
             ),
             Scene(
-                "A creeping fire set by The sixty thousand guards runs toward the wounded and the bearers.",
+                "A creeping fire set by the sixty thousand guards runs toward the wounded and the bearers.",
                 "The sixty thousand guards", "👥",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "The duelist in the dark's guard advances in armour blessed with mortal prayers, and arrows ring off it.",
@@ -2267,7 +2267,7 @@ object GameData {
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "Sorcerers serving The night mace-line raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the night mace-line raise a fog in which friends wear the faces of enemies.",
                 "The night mace-line", "🔨",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -2342,7 +2342,7 @@ object GameData {
                 "Correct kind! Fire bows only to water — Varuna's flood swallows it.",
             ),
             Scene(
-                "Sorcerers serving The ground-fire astras raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the ground-fire astras raise a fog in which friends wear the faces of enemies.",
                 "The ground-fire astras", "🔥",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -2372,16 +2372,16 @@ object GameData {
                 "Correct kind! Mortal blessings shatter before the thunderbolt's kind.",
             ),
             Scene(
-                "The flanking riders hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
+                "The flanking riders hurl the Shakti — the spear of certain death — and its shadow crosses your rail.",
                 "The flanking riders", "🐎",
                 Category.CERTAIN, "PRASVASTRA",
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "A creeping fire set by The winds of the astra runs toward the wounded and the bearers.",
+                "A creeping fire set by the winds of the astra runs toward the wounded and the bearers.",
                 "The winds of the astra", "💥",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "A mace-line of Drona's strongest holds the gate like iron posts.",
@@ -2408,7 +2408,7 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The best archers of The burning wheel blank the noon sky with a standing volley.",
+                "The best archers of the burning wheel blank the noon sky with a standing volley.",
                 "The burning wheel", "☸️",
                 Category.BOW, "GANDIVA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -2525,10 +2525,10 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "A creeping fire set by The blessed guard runs toward the wounded and the bearers.",
+                "A creeping fire set by the blessed guard runs toward the wounded and the bearers.",
                 "The blessed guard", "🛡️",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
                 "Kripa hurls the Shakti — the spear of certain death — and its shadow crosses your rail.",
@@ -2567,7 +2567,7 @@ object GameData {
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "The best archers of The covering fog blank the noon sky with a standing volley.",
+                "The best archers of the covering fog blank the noon sky with a standing volley.",
                 "The covering fog", "🌫️",
                 Category.BOW, "VIJAYA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -2648,7 +2648,7 @@ object GameData {
                 "Correct kind! Skill answers skill — the volley is met with a better one.",
             ),
             Scene(
-                "Sorcerers serving The last organized volleys raise a fog in which friends wear the faces of enemies.",
+                "Sorcerers serving the last organized volleys raise a fog in which friends wear the faces of enemies.",
                 "The last organized volleys", "🏹",
                 Category.WIND, "VAYAVASTRA",
                 "Correct kind! Wind masters illusion — one great gust and the field is true.",
@@ -2690,13 +2690,13 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "A mace-line of The sinking-wheel moment's strongest holds the gate like iron posts.",
+                "A mace-line of the sinking-wheel moment's strongest holds the gate like iron posts.",
                 "The sinking-wheel moment", "⚡",
                 Category.THUNDER, "GADA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
             ),
             Scene(
-                "The best archers of The exhausted right blank the noon sky with a standing volley.",
+                "The best archers of the exhausted right blank the noon sky with a standing volley.",
                 "The exhausted right", "🐎",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -2714,10 +2714,10 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "A creeping fire set by The clouds of ash runs toward the wounded and the bearers.",
+                "A creeping fire set by the clouds of ash runs toward the wounded and the bearers.",
                 "The clouds of ash", "🌫️",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
         )),
 
@@ -2783,7 +2783,7 @@ object GameData {
                 "Correct kind! The last duel of the war is fought with crushing force alone — mace against mace, as Bhima vowed.",
             ),
             Scene(
-                "The fleeing columns shelters behind a palisade of fresh-cut logs lashed with wet hide.",
+                "The fleeing columns shelter behind a palisade of fresh-cut logs lashed with wet hide.",
                 "The fleeing columns", "🐎",
                 Category.FIRE, "AGNEYASTRA",
                 "Correct kind! Wood and hide fear fire alone — the fire-weapon opens the way.",
@@ -2819,7 +2819,7 @@ object GameData {
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
             ),
             Scene(
-                "The dusk-strikers wheels for a full charge, testing the nerve of the front rank.",
+                "The dusk-strikers wheel for a full charge, testing the nerve of the front rank.",
                 "The dusk-strikers", "🐍",
                 Category.BOW, "SARANGA",
                 "Correct kind! No astra is needed here: precise arrows turn the charge.",
@@ -2843,7 +2843,7 @@ object GameData {
                 "Correct kind! A certain strike answers a certain one — the appointed moment is met, not fled.",
             ),
             Scene(
-                "A mace-line of The last venom's strongest holds the gate like iron posts.",
+                "A mace-line of the last venom's strongest holds the gate like iron posts.",
                 "The last venom", "💧",
                 Category.THUNDER, "VAJRA",
                 "Correct kind! Where arrows glance, crushing thunder-force answers.",
@@ -2855,13 +2855,13 @@ object GameData {
                 "Correct kind! A supreme astra answers only a supreme astra — never less. The equals meet and are held apart.",
             ),
             Scene(
-                "A creeping fire set by The enchanted lake runs toward the wounded and the bearers.",
+                "A creeping fire set by the enchanted lake runs toward the wounded and the bearers.",
                 "The enchanted lake", "🌊",
                 Category.WATER, "VARUNASTRA",
-                "Correct kind! Venom drowns in Varuna's waters — the flood-weapon washes the sky clean.",
+                "Correct kind! Fire bows only to water — Varuna's flood swallows the creeping flame.",
             ),
             Scene(
-                "The trampled standards rallies a faltering flank with shouting, drums, and one hard volley.",
+                "The trampled standards rally a faltering flank with shouting, drums, and one hard volley.",
                 "The trampled standards", "⚔️",
                 Category.BOW, "GANDIVA",
                 "Correct kind! The day belongs to the bow — formation warfare is won by endless, patient archery, and the line holds.",
