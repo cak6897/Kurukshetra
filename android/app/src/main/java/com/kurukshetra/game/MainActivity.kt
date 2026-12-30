@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        GameAudio.init(this) // synthesized war audio (conch, strikes, ambience)
         billing = BillingManager(this) { e -> entitled = e }
         billing?.start()
         entitled = billing?.cachedEntitlement() ?: false

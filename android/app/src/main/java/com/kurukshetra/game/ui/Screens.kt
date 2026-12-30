@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.sp
 import com.kurukshetra.game.Armory
 import com.kurukshetra.game.Army
 import com.kurukshetra.game.BillingManager
+import com.kurukshetra.game.Category
+import com.kurukshetra.game.GameAudio
 import com.kurukshetra.game.GameData
 import com.kurukshetra.game.GameEngine
 import com.kurukshetra.game.Phase
@@ -347,7 +349,14 @@ fun DayMapScreen(
             .padding(18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Kurukshetra — 18 Days", color = WarGold, fontSize = 22.sp, fontWeight = FontWeight.Black)
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Kurukshetra — 18 Days", color = WarGold, fontSize = 22.sp, fontWeight = FontWeight.Black)
+            SoundToggle()
+        }
         Text("Commander: $warriorName", color = WarCream, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         Text("Lifetime score: ⭐ $totalScore", color = WarGold, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         TextButton(onClick = onChangeWarrior) {
@@ -420,6 +429,24 @@ fun BattleScreen(
     val day = engine.currentDay
     val scene = engine.scene
 
+    // War audio: conch at the first light of the day, then the day's
+    // battlefield ambience loops until the player leaves.
+    DisposableEffect(engine.dayIndex) {
+        GameAudio.conch()
+        GameAudio.ambient(day.day)
+        onDispose { GameAudio.stopAmbient() }
+    }
+    // Stings for the verdict of each draw.
+    LaunchedEffect(engine.phase) {
+        when (engine.phase) {
+            Phase.CORRECT -> GameAudio.correct()
+            Phase.WRONG_CHOICE -> GameAudio.wrong()
+            Phase.DEAD -> GameAudio.death()
+            Phase.FALLEN -> GameAudio.fate()
+            else -> {}
+        }
+    }
+
     // Face-down deck: reshuffled per scene and whenever the arsenal changes.
     val deck = remember(engine.dayIndex, engine.sceneIndex, engine.arsenal.size) {
         engine.arsenal.shuffled()
@@ -433,10 +460,13 @@ fun BattleScreen(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onExit) { Text("Map", color = WarCream, fontSize = 13.sp) }
             Text("Day ${day.day} • Scene ${engine.sceneIndex + 1}/${engine.sceneCount}", color = WarGold, fontSize = 13.sp)
-            Text("⭐ ${engine.totalScore}", color = WarGold, fontSize = 13.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("⭐ ${engine.totalScore}", color = WarGold, fontSize = 13.sp)
+                SoundToggle()
+            }
         }
         Spacer(Modifier.height(6.dp))
 
@@ -476,7 +506,10 @@ fun BattleScreen(
                         Modifier
                             .weight(1f)
                             .height(92.dp)
-                            .clickable(enabled = engine.phase == Phase.SCENE) { engine.draw(weapon) }
+                            .clickable(enabled = engine.phase == Phase.SCENE) {
+                                engine.draw(weapon)
+                                GameAudio.strike(weapon.category)   // the drawn weapon answers — hear its nature
+                            }
                             .border(
                                 width = if (isDrawn) 2.dp else 1.dp,
                                 color = if (isDrawn) WarGold else Color(0x66FFD54F),
@@ -600,8 +633,19 @@ fun BattleScreen(
 
 // ------------------------------------------------------- Day complete etc.
 
+/** Small speaker toggle, persisted across sessions. */
+@Composable
+fun SoundToggle() {
+    val ctx = LocalContext.current
+    var muted by remember { mutableStateOf(GameAudio.muted()) }
+    TextButton(onClick = { muted = GameAudio.toggle(ctx) }) {
+        Text(if (muted) "🔇" else "🔊", fontSize = 15.sp)
+    }
+}
+
 @Composable
 fun DayCompleteScreen(engine: GameEngine, onNext: () -> Unit, onMap: () -> Unit) {
+    LaunchedEffect(Unit) { GameAudio.dayWon() }
     Column(
         Modifier
             .fillMaxSize()
@@ -626,6 +670,7 @@ fun DayCompleteScreen(engine: GameEngine, onNext: () -> Unit, onMap: () -> Unit)
 
 @Composable
 fun VictoryScreen(totalScore: Int, maxPossible: Int, onRestart: () -> Unit) {
+    LaunchedEffect(Unit) { GameAudio.victory() }
     Column(
         Modifier
             .fillMaxSize()

@@ -152,6 +152,29 @@ All **432 scenes** now ship with dedicated AI-generated oil-painting art
 - APK size is unchanged — the ~44 MB of art is fetched from GitHub, not
   packaged.
 
+## War audio (original, synthesized)
+
+Every scene now plays with a complete audio bed — all sounds are bundled in
+`res/raw` and work fully offline.
+
+- **All audio is original, procedurally synthesized work** (`tools/gen_sounds.py`,
+  committed in the repo): pure oscillators and filtered noise rendered to WAV
+  by our own pipeline. No samples, no third-party libraries, no AI-service
+  terms — **nothing is copyrighted and no attribution is required**.
+- Conch-shell battle call opens every war day; a seamless ambience loop
+  follows the day's light phase (Days 1–4 dawn birdsong, 5–10 noon battle
+  din, 11–13 dusk war drums, 14–17 twilight drone, 18 campfire night).
+- Every weapon draw plays a strike matching its nature — bowstring twang and
+  arrow whoosh (BOW), roaring crackle (FIRE), flood and bubbles (WATER),
+  gust (WIND), hiss and rattle (SERPENT), vajra crack with clang and rumble
+  (THUNDER), spear whoosh with impact (CERTAIN), divine shimmer and boom
+  (SUPREME).
+- Feedback and fate stings: victory bell on a correct draw, dull thud on a
+  wrong one, the fall of a commander, day-won horn, and an 18-day victory
+  fanfare.
+- Sound can be muted with the 🔊/🔇 toggle on the day map or in battle; the
+  choice persists. (~2.8 MB added to the APK.)
+
 ## Build
 
 ```bash
