@@ -44,6 +44,28 @@ class GameEngineTest {
     }
 
     @Test
+    fun `draw rejects a weapon outside the arsenal`() {
+        val e = GameEngine(Warriors.of("Arjuna"))
+        val removed = e.arsenal.first { it.category != e.scene.required }
+        e.draw(removed)
+        e.continueWithoutWeapon()
+        val size = e.arsenal.size
+        e.draw(removed)
+        assertEquals(Phase.SCENE, e.phase)
+        assertEquals(size, e.arsenal.size)
+        assertEquals(0, e.dayScore)
+    }
+
+    @Test
+    fun `acknowledge correct requires the correct phase`() {
+        val e = GameEngine(Warriors.of("Arjuna"))
+        e.acknowledgeCorrect()
+        assertEquals(Phase.SCENE, e.phase)
+        assertEquals(0, e.sceneIndex)
+        assertEquals(0, e.totalScore)
+    }
+
+    @Test
     fun `a commander never dies while any weapon remains`() {
         val e = GameEngine(Warriors.of("Arjuna"))
         // Lose weapons one by one while a wrong draw is available.
@@ -144,6 +166,14 @@ class GameEngineTest {
         assertFalse(e.restoreSnapshot("1|2|x|4|1,1,1,1,1,1,1,1,1,1"))
         val allLost = "0|0|0|0|" + "0,".repeat(e.warrior.weapons.size).trimEnd(',')
         assertFalse(e.restoreSnapshot(allLost))
+        val flags = "1,".repeat(e.warrior.weapons.size).trimEnd(',')
+        assertFalse(e.restoreSnapshot("0|0|-1|0|$flags"))
+        assertFalse(e.restoreSnapshot("0|0|0|-1|$flags"))
+        assertFalse(e.restoreSnapshot("99|0|0|0|$flags"))
+        assertFalse(e.restoreSnapshot("0|99|0|0|$flags"))
+        val invalidFlags = List(e.warrior.weapons.size) { "1" }.toMutableList()
+        invalidFlags[0] = "2"
+        assertFalse(e.restoreSnapshot("0|0|0|0|" + invalidFlags.joinToString(",")))
     }
 
     @Test

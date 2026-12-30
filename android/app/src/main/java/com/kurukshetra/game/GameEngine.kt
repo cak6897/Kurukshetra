@@ -88,6 +88,7 @@ class GameEngine(val warrior: Warrior) {
 
     /** Acknowledge a correct answer and move to the next scene / day end. */
     fun acknowledgeCorrect() {
+        if (phase != Phase.CORRECT) return
         correctFlash = null
         if (sceneIndex + 1 < sceneCount) {
             sceneIndex += 1
@@ -180,6 +181,8 @@ class GameEngine(val warrior: Warrior) {
         val bs = p[3].toIntOrNull() ?: return false
         val flags = p[4].split(",")
         if (flags.size != warrior.weapons.size) return false
+        if (flags.any { it != "0" && it != "1" }) return false
+        if (ds < 0 || bs < 0) return false
         if (d !in 0 until GameData.days.size) return false
         if (warrior.fallsOnDay != null && d + 1 > warrior.fallsOnDay) return false
         if (sc !in 0 until GameData.days[d].scenes.size) return false
