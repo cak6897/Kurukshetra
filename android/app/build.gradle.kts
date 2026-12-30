@@ -12,8 +12,8 @@ android {
         applicationId = "com.kurukshetra.game"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         // Base URL for AI-generated scene images (see README). Bundled
         // drawables take priority; the procedural art is the final fallback.
         buildConfigField("String", "IMAGE_BASE_URL", "\"${System.getenv("KK_IMAGE_BASE_URL") ?: "https://raw.githubusercontent.com/cak6897/kurukshetra/main/images"}\"")

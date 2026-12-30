@@ -9,47 +9,56 @@ import androidx.compose.runtime.setValue
 enum class Phase { SCENE, CORRECT, WRONG_CHOICE, DEAD, DAY_COMPLETE, VICTORY }
 
 /**
- * The game state machine. Rules implemented exactly as specified:
- *  - Player starts the campaign with Arjuna's FULL arsenal.
- *  - Correct weapon: +1000 points; the weapon is re-added to the arsenal
- *    (so a weapon lost earlier is recovered only by using it correctly).
- *  - Wrong weapon: 0 points; the weapon is REMOVED from the arsenal. The
- *    player is prompted to restart the day or continue without it.
- *  - Arjuna never dies from a first strike — UNLESS the arsenal is empty
- *    (all weapons lost through wrong choices), in which case the wrong
- *    choice is fatal and the day must be restarted.
+ * The game state machine — v1.1.0 (25 commanders) rules, exactly as specified:
+ *
+ *  - The player picks ANY of the 25 commanders of Kurukshetra; the arsenal is
+ *    that character's own weapon list (every list covers all 8 tactical
+ *    categories, so every scene is answerable).
+ *  - Weapon options are NEVER shown. The remaining arsenal is presented as
+ *    face-down cards; flipping one is a RANDOM DRAW from the character's list.
+ *  - Correct draw (the weapon's category answers the scene): +1000 points and
+ *    the weapon is re-added to the arsenal (a lost weapon returns only by
+ *    being drawn correctly).
+ *  - Wrong draw: 0 points and the weapon is REMOVED. The player is prompted
+ *    to restart the day or continue without it.
+ *  - A commander never dies from a first strike — UNLESS the arsenal is empty
+ *    (every weapon lost through wrong draws), in which case the wrong draw
+ *    is fatal.
+ *  - Points are retained for the LIFETIME of the run until all 18 days end
+ *    with the player alive; they reset ONLY on completing all 18 days alive
+ *    or on death. (Banking/resetting is orchestrated by MainActivity.)
  */
-class GameEngine {
+class GameEngine(val warrior: Warrior) {
 
     var dayIndex by mutableIntStateOf(0)          // 0..17
     var sceneIndex by mutableIntStateOf(0)
-    var bankedScore by mutableIntStateOf(0)       // completed days
+    var bankedScore by mutableIntStateOf(0)       // lifetime points carried through the run
     var dayScore by mutableIntStateOf(0)
     var phase by mutableStateOf(Phase.SCENE)
+    var lastDrawn by mutableStateOf<Weapon?>(null) // the card the player flipped (revealed)
     var lastWrong by mutableStateOf<Weapon?>(null)
     var correctFlash by mutableStateOf<String?>(null)
 
-    val arsenal = mutableStateListOf<Weapon>().apply { addAll(Arsenal.ALL) }
+    /** The commander's own arsenal — starts complete. */
+    val arsenal = mutableStateListOf<Weapon>().apply {
+        addAll(warrior.weapons.map { Armory.of(it) })
+    }
 
     val totalScore: Int get() = bankedScore + dayScore
     val currentDay: Day get() = GameData.days[dayIndex]
     val sceneCount: Int get() = currentDay.scenes.size
     val scene: Scene get() = currentDay.scenes[sceneIndex]
 
-    init {
-        restoreFullArsenal()
-    }
+    fun owned(id: String): Boolean = arsenal.any { it.id == id }
 
-    private fun restoreFullArsenal() {
-        arsenal.clear()
-        arsenal.addAll(Arsenal.ALL)
-    }
-
-    fun owned(id: WeaponId): Boolean = arsenal.any { it.id == id }
-
-    fun choose(weapon: Weapon) {
+    /**
+     * Flip a face-down card. The player never chose a named weapon — the
+     * card IS the random draw. Correctness is judged by weapon CATEGORY.
+     */
+    fun draw(weapon: Weapon) {
         if (phase != Phase.SCENE) return
-        if (weapon.id == scene.answer) {
+        lastDrawn = weapon
+        if (weapon.category == scene.required) {
             // +1000 and the weapon returns to (or stays in) the arsenal.
             dayScore += 1000
             if (!owned(weapon.id)) arsenal.add(weapon)
@@ -58,18 +67,12 @@ class GameEngine {
         } else {
             // 0 points; the weapon is lost.
             arsenal.removeAll { it.id == weapon.id }
-            if (arsenal.isEmpty()) {
-                // Disarmed: the opponent's first strike now finds no answer.
-                lastWrong = weapon
-                phase = Phase.DEAD
-            } else {
-                lastWrong = weapon
-                phase = Phase.WRONG_CHOICE
-            }
+            lastWrong = weapon
+            phase = if (arsenal.isEmpty()) Phase.DEAD else Phase.WRONG_CHOICE
         }
     }
 
-    /** Continue after a wrong choice — without the lost weapon. */
+    /** Continue after a wrong draw — without the lost weapon. */
     fun continueWithoutWeapon() {
         lastWrong = null
         phase = Phase.SCENE
@@ -96,6 +99,7 @@ class GameEngine {
     fun restartDay() {
         dayScore = 0
         sceneIndex = 0
+        lastDrawn = null
         lastWrong = null
         correctFlash = null
         restoreFullArsenal()
@@ -107,6 +111,7 @@ class GameEngine {
         dayIndex += 1
         dayScore = 0
         sceneIndex = 0
+        lastDrawn = null
         lastWrong = null
         correctFlash = null
         restoreFullArsenal()
@@ -118,9 +123,21 @@ class GameEngine {
         dayIndex = dayIdx.coerceIn(0, GameData.days.size - 1)
         dayScore = 0
         sceneIndex = 0
+        lastDrawn = null
         lastWrong = null
         correctFlash = null
         restoreFullArsenal()
         phase = Phase.SCENE
+    }
+
+    /** Wipe lifetime points (death or victory reset). Arsenal is restored on restart. */
+    fun resetPoints() {
+        bankedScore = 0
+        dayScore = 0
+    }
+
+    private fun restoreFullArsenal() {
+        arsenal.clear()
+        arsenal.addAll(warrior.weapons.map { Armory.of(it) })
     }
 }

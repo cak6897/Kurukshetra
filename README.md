@@ -1,21 +1,33 @@
 # Kurukshetra — The 18-Day War
 
-A single-player knowledge game for Android: you are **Arjuna** and you fight
-the entire Mahabharata war, one level per day, all 18 days of Kurukshetra.
+A single-player knowledge game for Android: you command any of **25 main
+warriors** of the Pandava and Kaurava armies and fight the entire Mahabharata
+war, one level per day, all 18 days of Kurukshetra.
 
 ## Rules (as implemented in `GameEngine.kt`)
 
-- You begin with Arjuna's **full arsenal** (10 weapons: Gandiva & arrows,
-  Agneyastra, Varunastra, Vayavastra, Pashupatastra, Brahmastra,
-  Brahmashirsha, Anjalika, Nagastra, Vajra).
-- Each scene shows the situation, **Arjuna vs the opponent's name**, and four
-  weapon choices. Exactly one is right.
-- **Right weapon:** +1000 points, and the weapon is (re-)added to the arsenal.
-- **Wrong weapon:** 0 points and the weapon is **removed**. You're prompted to
+- At login the **Hall of Fame** is shown once: the **top 5 warriors by points**
+  (still playing or fallen), kept on the device.
+- You **choose any of 25 commanders** (Arjuna, Bhishma, Karna, Drona, Bhima,
+  Ghatotkacha, …). Each commander has their **own weapon list** covering all
+  eight tactical categories (bows, fire, water, wind, serpent, thunder,
+  certain-strike, supreme astra).
+- Each scene shows the situation, **your commander vs the opponent's name**,
+  and requires a **kind of weapon** (the tactical answer).
+- **Weapon options are never shown.** Your remaining arsenal is dealt as
+  **face-down cards**; you flip one — a **random draw** from your character's
+  weapon list. Only after the flip do you learn what you drew.
+- **Right kind of weapon:** +1000 points, and the weapon is (re-)added to the
+  arsenal.
+- **Wrong draw:** 0 points and the weapon is **removed**. You're prompted to
   **restart the day** or **continue without it**.
-- **Arjuna never dies from a first strike** — unless you have lost every
-  weapon through wrong choices, in which case the next wrong pick is fatal
-  and the day restarts with the full arsenal restored.
+- **A commander never dies from a first strike** — unless every weapon has
+  been lost through wrong draws, in which case the wrong draw is fatal.
+- **Points are lifetime points**: they carry across days and commanders until
+  either (a) you complete all 18 days alive — the score enters the Hall of
+  Fame and resets to zero for a fresh run — or (b) you **die on any day**, in
+  which case the points are recorded once in the Hall of Fame and
+  **automatically reset to zero**.
 - 37 knowledge encounters across 18 days; 1000 points each; 37,000 maximum.
 
 ## Revenue: weekly subscription (₹29/week)
