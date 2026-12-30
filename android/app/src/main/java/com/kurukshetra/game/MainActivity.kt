@@ -244,6 +244,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
                             prefs.edit().putInt("max_unlocked", maxUnlocked).apply()
                         }
                         persistBanked()
+                        RunStore.clear(ctx)
                         screen = AppScreen.DAY_COMPLETE
                     },
                     onVictory = {
@@ -296,6 +297,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
             if (e == null) screen = AppScreen.MAP else DayCompleteScreen(
                 engine = e,
                 onNext = {
+                    RunStore.clear(ctx)
                     e.nextDay()
                     persistBanked()
                     screen = AppScreen.BATTLE
