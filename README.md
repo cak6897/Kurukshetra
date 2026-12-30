@@ -28,7 +28,9 @@ war, one level per day, all 18 days of Kurukshetra.
   Fame and resets to zero for a fresh run — or (b) you **die on any day**, in
   which case the points are recorded once in the Hall of Fame and
   **automatically reset to zero**.
-- 37 knowledge encounters across 18 days; 1000 points each; 37,000 maximum.
+- 163 knowledge encounters across 18 days (8–10 scenes per day; the last day
+  carries 10, ending in the twin supreme-astra confrontations); 1000 points
+  each; 163,000 maximum.
 
 ## Revenue: weekly subscription (₹29/week)
 
