@@ -74,15 +74,17 @@ class GameEngineTest {
     @Test
     fun `day complete banks the day and never double-counts`() {
         val e = GameEngine(Warriors.of("Arjuna"))
-        val dayScenes = e.sceneCount
-        repeat(dayScenes - 1) { playSceneCorrectly(e) }
-        val before = e.totalScore
-        playSceneCorrectly(e) // last scene of day 1
+        repeat(e.sceneCount - 1) { playSceneCorrectly(e) }
+        e.draw(correctWeapon(e)) // last scene of day 1
+        val afterDraw = e.totalScore
+        e.acknowledgeCorrect()
         assertEquals(Phase.DAY_COMPLETE, e.phase)
-        assertEquals(before, e.totalScore) // banked + dayScore, no double-count
-        assertEquals(before, e.bankedScore)
+        // banked + dayScore must equal the score at the moment of the draw —
+        // the day's points are counted exactly once.
+        assertEquals(afterDraw, e.totalScore)
+        assertEquals(afterDraw, e.bankedScore)
         assertEquals(0, e.dayScore)
-        assertEquals(before, e.lastDayScore) // the day's points, kept for display
+        assertEquals(afterDraw, e.lastDayScore) // the day's points, kept for display
     }
 
     @Test
