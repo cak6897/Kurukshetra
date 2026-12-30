@@ -74,16 +74,25 @@ face-down card, read the reveal) ≈ **6 hours of play**, naturally split across
 
 ## AI-generated scene images
 
-The game ships with vivid procedural scene art and a ready image pipeline:
+All **432 scenes** now ship with dedicated AI-generated oil-painting art
+(one 1024×768 JPEG per scene, ~54–150 KB each, committed under `images/`).
 
-1. **Bundled:** add images named `day{1..18}_scene{0..n}.jpg` to
-   `android/app/src/main/res/drawable-nodpi/` (generate with any AI image
-   tool from the scene narrations in `GameData.kt`).
-2. **Remote:** or host them at `{IMAGE_BASE_URL}/day{d}_scene{s}.jpg`
-   (default: `images/` on the repo's main branch; override at build time
-   with the `KK_IMAGE_BASE_URL` env var).
-3. Bundled takes priority; the procedural gradient art is the final fallback,
-   so the game is always playable.
+- Every image is generated from the epic's **fictional combatants** with an
+  explicit "fictional generic face, not resembling any living person"
+  instruction — characters are deliberately non-identifiable and never
+  user-supplied.
+- Art matches the day's light phase (pale dawn → noon glare → red dusk →
+  fading twilight → torchlit night on Day 18) and a motif per weapon
+  category (arrow volleys, celestial flood, flames, dust storm, serpent
+  light, thunderbolt, fated spear, colliding astras).
+- Delivery uses the remote pipeline: `SceneArt` fetches
+  `{IMAGE_BASE_URL}/day{d}_scene{s}.jpg` (default: this repo's `images/`
+  on main; override with the `KK_IMAGE_BASE_URL` env var). Bundled
+  drawables still take priority if you add them, and the procedural
+  gradient art remains the offline fallback, so the game is always
+  playable.
+- APK size is unchanged — the ~44 MB of art is fetched from GitHub, not
+  packaged.
 
 ## Build
 
