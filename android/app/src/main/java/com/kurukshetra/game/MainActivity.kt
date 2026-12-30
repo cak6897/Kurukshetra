@@ -86,9 +86,14 @@ private fun loadLeaderboard(prefs: SharedPreferences): List<LeaderboardEntry> =
 
 private fun saveLeaderboard(prefs: SharedPreferences, entries: List<LeaderboardEntry>) {
     prefs.edit()
-        .putString("entries", entries.take(5).joinToString(";") { "${it.score}|${it.name}|${it.fate}" })
+        .putString("entries", entries.take(5).joinToString(";") {
+            "${it.score}|${sanitizeField(it.name)}|${sanitizeField(it.fate)}"
+        })
         .apply()
 }
+
+/** Fields are joined with ';' and '|' — strip those delimiters from user data. */
+private fun sanitizeField(s: String): String = s.replace(';', ',').replace('|', '/')
 
 /** Insert a run's result and return the new top-5 (highest score first). */
 private fun recordRun(prefs: SharedPreferences, score: Int, name: String, fate: String): List<LeaderboardEntry> {
