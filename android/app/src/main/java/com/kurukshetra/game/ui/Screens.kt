@@ -179,6 +179,12 @@ fun CharacterSelectScreen(currentName: String?, onConfirm: (Warrior) -> Unit, on
                 Column(Modifier.padding(14.dp)) {
                     Text("${w.symbol}  ${w.name}", color = WarInk, fontSize = 17.sp, fontWeight = FontWeight.Black)
                     Text(w.epithet, color = Color(0xFF5D4037), fontSize = 12.sp)
+                    Text(
+                        if (w.fallsOnDay == null) "Survives all 18 days of the war"
+                        else "Fights Days 1–${w.fallsOnDay} — falls as the epic ordains",
+                        color = WarCrimson, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(w.fate, color = Color(0xFF6D4C41), fontSize = 11.sp)
                     Spacer(Modifier.height(6.dp))
                     Text(
                         "Weapon list (drawn blind as face-down cards):",
@@ -229,6 +235,7 @@ fun WelcomeScreen(onPlayFree: () -> Unit, onSubscribe: () -> Unit) {
                     "🎴 No weapon options are shown — flip a face-down card and let fate draw your weapon",
                     "✅ The right kind of weapon: +1000 points, weapon re-armed",
                     "❌ A wrong draw: 0 points, and that weapon is LOST",
+                    "⏳ Every commander's fate is fixed — Bhishma fights only until Day 10, Abhimanyu until Day 13, Karna until Day 17…",
                     "🏆 Your points live for your whole life in the war — fall, and they reset to zero",
                     "📜 Hall of Fame: the top 5 warriors of the age, shown when you enter",
                 ).forEach {
@@ -309,6 +316,7 @@ fun PaywallScreen(
 @Composable
 fun DayMapScreen(
     warriorName: String,
+    fallsOnDay: Int?, // the commander's fate day (null = survives all 18)
     maxUnlocked: Int, // 0-based index of highest unlocked day
     totalScore: Int,
     entitled: Boolean,
@@ -337,8 +345,9 @@ fun DayMapScreen(
         }
         Spacer(Modifier.height(4.dp))
         GameData.days.forEachIndexed { index, day ->
-            val locked = index > maxUnlocked || (index > 0 && !entitled)
-            val playable = index <= maxUnlocked
+            val fateLocked = fallsOnDay != null && index + 1 > fallsOnDay
+            val locked = fateLocked || index > maxUnlocked || (index > 0 && !entitled)
+            val playable = index <= maxUnlocked && !fateLocked
             Card(
                 Modifier
                     .fillMaxWidth()
@@ -357,7 +366,11 @@ fun DayMapScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        if (locked) "🔒 Day ${day.day} — ${day.title}" else "⚔️ Day ${day.day} — ${day.title}",
+                        when {
+                            fateLocked -> "📜 Day ${day.day} — beyond ${warriorName}'s fate"
+                            locked -> "🔒 Day ${day.day} — ${day.title}"
+                            else -> "⚔️ Day ${day.day} — ${day.title}"
+                        },
                         color = if (locked) Color(0xFFB0A8A0) else WarInk,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -382,6 +395,7 @@ fun BattleScreen(
     onDayComplete: () -> Unit,
     onVictory: () -> Unit,
     onDeath: () -> Unit,
+    onFate: () -> Unit,
     onExit: () -> Unit,
 ) {
     val day = engine.currentDay
@@ -525,6 +539,23 @@ fun BattleScreen(
             },
             confirmButton = {
                 TextButton(onClick = { engine.continueWithoutWeapon() }) { Text("Continue without it") }
+            },
+        )
+    }
+
+    // ---- Fate day: the epic ends this commander's run, arsenal or no arsenal ----
+    if (engine.phase == Phase.FALLEN) {
+        AlertDialog(
+            onDismissRequest = {},
+            confirmButton = {
+                TextButton(onClick = onFate) { Text("So it is written") }
+            },
+            title = { Text("📜 ${engine.warrior.name} Fulfills Fate", fontWeight = FontWeight.Black) },
+            text = {
+                Text(
+                    "Day ${engine.warrior.fallsOnDay} ends as the epic ordains: ${engine.warrior.fate}.\n\n" +
+                        "No quiver, however full, can change what is written. All ${engine.totalScore} lifetime points are sung once in the Hall of Fame — and the ledger resets."
+                )
             },
         )
     }

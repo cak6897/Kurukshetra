@@ -28,9 +28,39 @@ war, one level per day, all 18 days of Kurukshetra.
   Fame and resets to zero for a fresh run — or (b) you **die on any day**, in
   which case the points are recorded once in the Hall of Fame and
   **automatically reset to zero**.
-- 163 knowledge encounters across 18 days (8–10 scenes per day; the last day
-  carries 10, ending in the twin supreme-astra confrontations); 1000 points
-  each; 163,000 maximum.
+- **Every day now holds 24 encounters — 18 × 24 = 432 scenes**; 1000 points
+  each; **432,000 maximum**. There is no per-day cap: a player keeps fighting
+  the day's events, accumulating points, until they are killed (the arsenal
+  runs empty) or survive beyond the 18th day.
+
+### Scenes per day
+
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|-----|---|---|---|---|---|---|---|---|---|----|----|----|----|----|----|----|----|----|
+| Scenes | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 |
+
+### Every commander's fate (fixed by the epic)
+
+A player may fight only up to their commander's fate day; on that day the run
+ends with the commander's historical end (opponents decided by the day of the
+war), the score is sung once in the Hall of Fame, and the points reset.
+
+| Commander | Fights | Highest possible score |
+|---|---|---|
+| Arjuna, Yudhishthira, Bhima, Nakula, Sahadeva, Satyaki, Yuyutsu, Ashwatthama, Kripa, Kritavarma | Days 1–18 | **432,000** |
+| Duryodhana, Vikarna, Shalya, Dhrishtadyumna, Shikhandi | Days 1–18 (fall at its end) | **432,000** |
+| Karna, Duhshasana | Days 1–17 | 408,000 |
+| Drona, Drupada, Virata | Days 1–15 | 360,000 |
+| Ghatotkacha, Jayadratha | Days 1–14 | 336,000 |
+| Abhimanyu | Days 1–13 | 312,000 |
+| Bhishma | Days 1–10 (felled behind Shikhandi's shield) | 240,000 |
+| Bhagadatta | Days 1–8 | 192,000 |
+
+### Duration (Arjuna, maximum run)
+
+432 encounters at roughly 45–60 seconds each (read the situation, flip a
+face-down card, read the reveal) ≈ **6 hours of play**, naturally split across
+18 war-day sittings of ≈ 20 minutes each.
 
 ## Revenue: weekly subscription (₹29/week)
 

@@ -151,6 +151,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
 
         AppScreen.MAP -> DayMapScreen(
             warriorName = warriorName ?: "Arjuna",
+            fallsOnDay = warriorName?.let { runCatching { Warriors.of(it) }.getOrNull() }?.fallsOnDay,
             maxUnlocked = maxUnlocked,
             totalScore = banked,
             entitled = entitled,
@@ -202,6 +203,20 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
                         banked = 0
                         prefs.edit().putInt("banked", 0).apply()
                         // Stay in the battle: the day restarts with an empty ledger.
+                    },
+                    onFate = {
+                        // The commander's epic ends on their fate day, no matter
+                        // how full the quiver: points recorded once, then reset.
+                        val fateDay = e.warrior.fallsOnDay
+                        leaderboard = recordRun(
+                            hallPrefs, e.totalScore, e.warrior.name,
+                            "Fell on Day $fateDay — ${e.warrior.fate}",
+                        )
+                        e.resetPoints()
+                        banked = 0
+                        prefs.edit().putInt("banked", 0).apply()
+                        engine = null
+                        screen = AppScreen.CHARACTER_SELECT
                     },
                     onExit = {
                         persistBanked()

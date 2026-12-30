@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-enum class Phase { SCENE, CORRECT, WRONG_CHOICE, DEAD, DAY_COMPLETE, VICTORY }
+enum class Phase { SCENE, CORRECT, WRONG_CHOICE, DEAD, DAY_COMPLETE, VICTORY, FALLEN }
 
 /**
  * The game state machine — v1.1.0 (25 commanders) rules, exactly as specified:
@@ -86,7 +86,14 @@ class GameEngine(val warrior: Warrior) {
             phase = Phase.SCENE
         } else {
             bankedScore += dayScore
-            if (dayIndex + 1 < GameData.days.size) {
+            val fateDay = warrior.fallsOnDay
+            if (fateDay != null && fateDay == dayIndex + 1) {
+                // The epic ordains this commander's end on this very day
+                // (Bhishma on Day 10, Abhimanyu on Day 13, Karna on Day 17...).
+                // The run ends here no matter how full the quiver is.
+                dayScore = 0
+                phase = Phase.FALLEN
+            } else if (dayIndex + 1 < GameData.days.size) {
                 phase = Phase.DAY_COMPLETE
             } else {
                 dayScore = 0 // avoid double-counting in totalScore on the victory screen
