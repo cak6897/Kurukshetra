@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -385,7 +387,8 @@ fun DayMapScreen(
                 shape = RoundedCornerShape(12.dp),
             ) {
                 TextButton(
-                    onClick = { if (!locked) onDay(index) },
+                    onClick = { onDay(index) },
+                    enabled = !locked, // locked days are disabled, not silent no-ops
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
@@ -666,12 +669,19 @@ fun BattleScreen(
 
 // ------------------------------------------------------- Day complete etc.
 
-/** Small speaker toggle, persisted across sessions. */
+/**
+ * Small speaker toggle, persisted across sessions. Reads GameAudio's
+ * shared observable mute state, so every toggle on screen shows the same
+ * value and flipping one updates all of them instantly.
+ */
 @Composable
 fun SoundToggle() {
     val ctx = LocalContext.current
-    var muted by remember { mutableStateOf(GameAudio.muted()) }
-    TextButton(onClick = { muted = GameAudio.toggle(ctx) }) {
+    val muted = GameAudio.muteState.value
+    TextButton(
+        onClick = { GameAudio.toggle(ctx) },
+        modifier = Modifier.semantics { contentDescription = if (muted) "Unmute war audio" else "Mute war audio" },
+    ) {
         Text(if (muted) "🔇" else "🔊", fontSize = 15.sp)
     }
 }

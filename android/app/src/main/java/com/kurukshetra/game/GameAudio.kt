@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.SoundPool
+import androidx.compose.runtime.mutableStateOf
 
 /**
  * War audio for Kurukshetra.
@@ -26,9 +27,16 @@ object GameAudio {
     private var prefs: SharedPreferences? = null
     private var soundOn = true
     private var ambientStream = 0
-    private var ambientDay = 0
+    private var ambientDay = 0          // the war day whose ambience is (or should be) looping
     private var focusRequest: AudioFocusRequest? = null
     private var audioManager: AudioManager? = null
+
+    /**
+     * Compose-observable mute state — the single source of truth so every
+     * 🔊/🔇 toggle on screen (map header, settings dialog, battle header)
+     * always shows the same value.
+     */
+    val muteState = mutableStateOf(false)
 
     // Explicit resource map — no reflection (R8-safe).
     private val resIds = mapOf(
@@ -70,6 +78,7 @@ object GameAudio {
         if (pool != null) return
         prefs = ctx.getSharedPreferences("kk_progress", Context.MODE_PRIVATE)
         soundOn = !prefs!!.getBoolean("sound_off", false)
+        muteState.value = !soundOn
         audioManager = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(
@@ -94,7 +103,14 @@ object GameAudio {
     /** Toggle sound; returns the new muted state. */
     fun toggle(ctx: Context): Boolean {
         soundOn = !soundOn
-        if (!soundOn) stopAmbient()
+        if (soundOn) {
+            // Unmuting on the battlefield must bring the ambience back —
+            // ambientDay is preserved by mute, so resume the day's loop.
+            if (ambientDay > 0) startAmbient()
+        } else {
+            stopStream() // keep ambientDay: the loop returns when unmuted
+        }
+        muteState.value = !soundOn
         ctx.getSharedPreferences("kk_progress", Context.MODE_PRIVATE)
             .edit().putBoolean("sound_off", !soundOn).apply()
         return !soundOn
@@ -124,22 +140,32 @@ object GameAudio {
 
     /** Loop the ambience for a war day, chosen by its light phase. */
     fun ambient(day: Int) {
-        stopAmbient()
         ambientDay = day
-        val name = when (day) {
+        startAmbient()
+    }
+
+    private fun startAmbient() {
+        stopStream()
+        if (!soundOn || ambientDay == 0) return
+        val name = when (ambientDay) {
             in 1..4 -> "amb_dawn"
             in 5..10 -> "amb_noon"
             in 11..13 -> "amb_dusk"
             in 14..17 -> "amb_twilight"
             else -> "amb_night"
         }
-        if (!soundOn) return
         val id = sounds[name] ?: return
         audioManager?.requestAudioFocus(focusRequest!!)
         ambientStream = pool?.play(id, 0.45f, 0.45f, 0, -1, 1f) ?: 0
     }
 
+    /** The battle screen is gone — the ambience desire ends entirely. */
     fun stopAmbient() {
+        ambientDay = 0
+        stopStream()
+    }
+
+    private fun stopStream() {
         if (ambientStream != 0) {
             pool?.stop(ambientStream)
             ambientStream = 0

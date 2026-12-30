@@ -18,6 +18,35 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kurukshetra.game.Auth
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * PBKDF2 (120,000 rounds) takes 100–300ms per hash — running it on the main
+ * thread janks the UI and can ANR on slow devices. All auth calls go through
+ * this helper: the work runs on Dispatchers.Default behind a busy flag, and
+ * the result (null on success, error message otherwise) is delivered on the
+ * main thread to [onResult]. Returns (busy, runAuth).
+ */
+@Composable
+internal fun rememberAuthRunner(
+    onResult: (String?) -> Unit,
+): Pair<Boolean, ((() -> String?) -> Unit)> {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    val run: (() -> String?) -> Unit = { work ->
+        if (!busy) {
+            busy = true
+            scope.launch {
+                val err = withContext(Dispatchers.Default) { work() }
+                busy = false
+                onResult(err)
+            }
+        }
+    }
+    return busy to run
+}
 
 // --------------------------------------------------------- Register (signup)
 
@@ -38,6 +67,10 @@ fun RegisterScreen(
     var question by remember { mutableStateOf("What is the name of your first pet?") }
     var answer by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    val (busy, runAuth) = rememberAuthRunner { err ->
+        error = err
+        if (err == null) onRegistered()
+    }
 
     AuthScaffold(title = "Enlist, Warrior", subtitle = "Create your account — it stays on this device") {
         OutlinedTextField(
@@ -76,13 +109,13 @@ fun RegisterScreen(
                 if (pass != confirm) {
                     error = "The two passwords do not match."
                 } else {
-                    error = Auth.register(ctx, email, pass, question, answer)
-                    if (error == null) onRegistered()
+                    runAuth { Auth.register(ctx, email, pass, question, answer) }
                 }
             },
+            enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = WarGold),
-        ) { Text("Create Account", color = WarInk, fontSize = 16.sp) }
+        ) { Text(if (busy) "Forging the account…" else "Create Account", color = WarInk, fontSize = 16.sp) }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onGoLogin) { Text("Already have an account? Sign in", color = WarCream) }
         error?.let {
@@ -104,6 +137,10 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    val (busy, runAuth) = rememberAuthRunner { err ->
+        error = err
+        if (err == null) onLoggedIn()
+    }
 
     AuthScaffold(title = "Welcome Back", subtitle = "Sign in to return to the war") {
         OutlinedTextField(
@@ -119,13 +156,11 @@ fun LoginScreen(
         )
         Spacer(Modifier.height(16.dp))
         Button(
-            onClick = {
-                error = Auth.login(ctx, email, pass)
-                if (error == null) onLoggedIn()
-            },
+            onClick = { runAuth { Auth.login(ctx, email, pass) } },
+            enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = WarGold),
-        ) { Text("Sign In", color = WarInk, fontSize = 16.sp) }
+        ) { Text(if (busy) "Verifying…" else "Sign In", color = WarInk, fontSize = 16.sp) }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onForgot) { Text("Forgot password?", color = WarSaffron) }
         TextButton(onClick = onGoRegister) { Text("New here? Create an account", color = WarCream) }
@@ -150,6 +185,10 @@ fun ForgotPasswordScreen(
     var answer by remember { mutableStateOf("") }
     var newPass by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    val (busy, runAuth) = rememberAuthRunner { err ->
+        error = err
+        if (err == null) onDone()
+    }
 
     AuthScaffold(
         title = if (step == 1) "Recover Password" else "Answer Your Question",
@@ -191,13 +230,11 @@ fun ForgotPasswordScreen(
             )
             Spacer(Modifier.height(16.dp))
             Button(
-                onClick = {
-                    error = Auth.resetPassword(ctx, email, answer, newPass)
-                    if (error == null) onDone()
-                },
+                onClick = { runAuth { Auth.resetPassword(ctx, email, answer, newPass) } },
+                enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = WarGold),
-            ) { Text("Reset Password", color = WarInk, fontSize = 16.sp) }
+            ) { Text(if (busy) "Verifying…" else "Reset Password", color = WarInk, fontSize = 16.sp) }
         }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onBack) { Text("Back to sign-in", color = WarCream) }

@@ -25,6 +25,11 @@ object Auth {
     private const val ITERATIONS = 120_000
     private const val KEY_LEN = 256
 
+    // Offline brute-force defense: after MAX_FAILS wrong password/security
+    // answers, attempts are refused for LOCK_MS. All device-local, no network.
+    private const val MAX_FAILS = 5
+    private const val LOCK_MS = 30_000L
+
     private fun prefs(ctx: Context): SharedPreferences =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -86,6 +91,7 @@ object Auth {
 
     /** Verify email + password ON THIS DEVICE. Returns null on success, else an error message. */
     fun login(ctx: Context, email: String, password: String): String? {
+        lockedMessage(ctx)?.let { return it }
         val mail = email.trim().lowercase()
         val stored = prefs(ctx).getString("email", null)
         if (stored == null) return "No account on this device — create one first."
@@ -95,8 +101,9 @@ object Auth {
         if (mail != stored) return "Incorrect email or password."
         val salt = prefs(ctx).getString("salt", null) ?: return "Account corrupted — reinstall."
         if (hash(password, salt) != prefs(ctx).getString("hash", null)) {
-            return "Incorrect email or password."
+            return recordFailure(ctx) ?: "Incorrect email or password."
         }
+        clearFailures(ctx)
         prefs(ctx).edit().putBoolean("logged_in", true).apply()
         return null
     }
@@ -111,6 +118,7 @@ object Auth {
         securityAnswer: String,
         newPassword: String,
     ): String? {
+        lockedMessage(ctx)?.let { return it }
         val stored = prefs(ctx).getString("email", null)
         if (stored == null) return "No account on this device."
         if (!deviceMatches(ctx)) {
@@ -121,10 +129,11 @@ object Auth {
         }
         val salt = prefs(ctx).getString("salt", null) ?: return "Account corrupted — reinstall."
         if (hash(securityAnswer.trim().lowercase(), salt) != prefs(ctx).getString("sec_answer", null)) {
-            return "The answer does not match — try again."
+            return recordFailure(ctx) ?: "The answer does not match — try again."
         }
         if (newPassword.length < 6) return "New password must be at least 6 characters."
         val newSalt = newSalt()
+        clearFailures(ctx)
         prefs(ctx).edit()
             .putString("salt", newSalt)
             .putString("hash", hash(newPassword, newSalt))
@@ -138,6 +147,36 @@ object Auth {
     }
 
     // ------------------------------------------------------------ internals
+
+    /** Non-null while failed attempts have triggered the cooldown. */
+    private fun lockedMessage(ctx: Context): String? {
+        val p = prefs(ctx)
+        val until = p.getLong("fail_until", 0L)
+        if (until > System.currentTimeMillis()) {
+            val secs = ((until - System.currentTimeMillis()) + 999) / 1000
+            return "Too many failed attempts — wait ${secs}s and try again."
+        }
+        return null
+    }
+
+    /** Count a failed attempt; when the cap is hit, start the cooldown. */
+    private fun recordFailure(ctx: Context): String? {
+        val p = prefs(ctx)
+        val fails = p.getInt("fail_count", 0) + 1
+        val edit = p.edit().putInt("fail_count", fails)
+        if (fails >= MAX_FAILS) {
+            edit.putLong("fail_until", System.currentTimeMillis() + LOCK_MS)
+                .putInt("fail_count", 0)
+                .apply()
+            return "Too many failed attempts — wait ${LOCK_MS / 1000}s and try again."
+        }
+        edit.apply()
+        return null
+    }
+
+    private fun clearFailures(ctx: Context) {
+        prefs(ctx).edit().remove("fail_count").remove("fail_until").apply()
+    }
 
     private fun newSalt(): String {
         val bytes = ByteArray(16)

@@ -43,6 +43,7 @@ class BillingManager(
 
     private val main = Handler(Looper.getMainLooper())
     private var productDetails: ProductDetails? = null
+    private var reconnectPosted = false
 
     private val billingClient: BillingClient = BillingClient.newBuilder(context)
         .setListener(this)
@@ -66,6 +67,16 @@ class BillingManager(
 
             override fun onBillingServiceDisconnected() {
                 available = false
+                // Play drops the billing service occasionally (doze, Play
+                // Store update). Without a retry the paywall would keep
+                // saying "Billing not available" until the app restarts.
+                if (!reconnectPosted) {
+                    reconnectPosted = true
+                    main.postDelayed({
+                        reconnectPosted = false
+                        if (!available) start()
+                    }, 3000)
+                }
             }
         })
     }
@@ -100,12 +111,12 @@ class BillingManager(
                 // lock out a paying player on a flaky connection.
                 return@queryPurchasesAsync
             }
-            val entitled = purchases.any {
-                it.products.contains(LIFETIME_IAP_ID) &&
-                    it.purchaseState == Purchase.PurchaseState.PURCHASED
-            }
+            // Entitlement is scoped to OUR product only — any other in-app
+            // purchase on the account must never unlock the war.
+            val ours = purchases.filter { it.products.contains(LIFETIME_IAP_ID) }
+            val entitled = ours.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }
             setEntitled(entitled)
-            if (entitled) acknowledgeAll(purchases)
+            if (entitled) acknowledgeAll(ours)
         }
     }
 
