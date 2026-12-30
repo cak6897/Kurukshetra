@@ -1,6 +1,7 @@
 package com.kurukshetra.game.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,14 +49,14 @@ fun RegisterScreen(
             value = pass, onValueChange = { pass = it },
             label = { Text("Password (min 6 characters)") }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardType = KeyboardType.Password, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = confirm, onValueChange = { confirm = it },
             label = { Text("Confirm password") }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardType = KeyboardType.Password, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(16.dp))
         Text("🔐 Lost-password recovery", color = WarGold, fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -114,7 +115,7 @@ fun LoginScreen(
             value = pass, onValueChange = { pass = it },
             label = { Text("Password") }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardType = KeyboardType.Password, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(16.dp))
         Button(
@@ -186,7 +187,7 @@ fun ForgotPasswordScreen(
                 value = newPass, onValueChange = { newPass = it },
                 label = { Text("New password (min 6 characters)") }, singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardType = KeyboardType.Password, modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(16.dp))
             Button(
