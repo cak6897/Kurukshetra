@@ -15,7 +15,7 @@ package com.kurukshetra.game
 
 enum class Category { BOW, FIRE, WATER, WIND, SERPENT, THUNDER, CERTAIN, SUPREME }
 
-data class Weapon(val id: String, val name: String, val symbol: String, val category: Category, val blurb: String)
+data class Weapon(val id: String, val name: String, val symbol: String, val category: Category, val points: Int, val blurb: String)
 
 enum class Army { PANDAVA, KAURAVA }
 
@@ -47,53 +47,59 @@ data class Day(
 object Armory {
     val ALL = listOf(
         // --- Bows (BOW: pure archery — the everyday, never-forbidden answer) ---
-        Weapon("GANDIVA", "Gandiva & Celestial Arrows", "🏹", Category.BOW,
+        Weapon("GANDIVA", "Gandiva & Celestial Arrows", "🏹", Category.BOW, 800,
             "Arjuna's bow, with twin quivers that never empty. Swift, precise, never forbidden."),
-        Weapon("VIJAYA", "Vijaya Bow", "🏹", Category.BOW,
+        Weapon("VIJAYA", "Vijaya Bow", "🏹", Category.BOW, 630,
             "Karna's bow, given by Parashurama — 'Victory'. Never misses when its wielder's mind is clear."),
-        Weapon("SARANGA", "Saranga Bow", "🏹", Category.BOW,
+        Weapon("SARANGA", "Saranga Bow", "🏹", Category.BOW, 620,
             "The bow of the Yadava champions — swift as the Yamuna's current."),
-        Weapon("CELESTIAL_BOW", "Celestial Bow", "🏹", Category.BOW,
+        Weapon("CELESTIAL_BOW", "Celestial Bow", "🏹", Category.BOW, 600,
             "A maharatha's celestial bow, drawn ten thousand times in training."),
+        Weapon("KING_BOW", "King's War Bow", "🏹", Category.BOW, 550,
+            "The heavy war bow of a king's own chariot — strong in a king's arm, but not a celestial make."),
 
         // --- Elemental counters ---
-        Weapon("AGNEYASTRA", "Agneyastra (Fire)", "🔥", Category.FIRE,
+        Weapon("AGNEYASTRA", "Agneyastra (Fire)", "🔥", Category.FIRE, 900,
             "Agni's fire-weapon. Burns barricades, forests, and formations — but is fed by other fire."),
-        Weapon("VARUNASTRA", "Varunastra (Water)", "🌊", Category.WATER,
+        Weapon("VARUNASTRA", "Varunastra (Water)", "🌊", Category.WATER, 1000,
             "Varuna's flood. The counter to every fire-weapon, and the quench for serpent venom."),
-        Weapon("VAYAVASTRA", "Vayavastra (Wind)", "🌪️", Category.WIND,
+        Weapon("VAYAVASTRA", "Vayavastra (Wind)", "🌪️", Category.WIND, 900,
             "The wind-weapon. Scatters illusions, fog, smoke, and loose formations."),
-        Weapon("NAGASTRA", "Nagastra", "🐍", Category.SERPENT,
+        Weapon("NAGASTRA", "Nagastra", "🐍", Category.SERPENT, 1000,
             "The serpent-weapon. Carries the fury of the Nagas — and pierces serpent-scale armour that turns ordinary arrows."),
 
         // --- Thunder (armor-breaking force) ---
-        Weapon("VAJRA", "Vajra (Thunderbolt)", "🪓", Category.THUNDER,
+        Weapon("VAJRA", "Vajra (Thunderbolt)", "🪓", Category.THUNDER, 1250,
             "Indra's thunderbolt. Shatters any armour forged or blessed by mortals."),
-        Weapon("GADA", "The Crushing Gada", "🔨", Category.THUNDER,
+        Weapon("GADA", "The Crushing Gada", "🔨", Category.THUNDER, 1250,
             "The mace of Bhima and Duryodhana. Where arrows glance, pure crushing force answers."),
 
         // --- Certain strike (never misses its appointed moment) ---
-        Weapon("ANJALIKA", "Anjalika Astra", "⚡", Category.CERTAIN,
+        Weapon("ANJALIKA", "Anjalika Astra", "⚡", Category.CERTAIN, 1600,
             "Indra's certain-strike astra. It never misses its appointed target."),
-        Weapon("VASAVI_SHAKTI", "Vasavi Shakti", "☄️", Category.CERTAIN,
+        Weapon("VASAVI_SHAKTI", "Vasavi Shakti", "☄️", Category.CERTAIN, 1500,
             "Indra's dart — but it can be spent only ONCE in a lifetime. Karna's fatal one-shot."),
-        Weapon("PRASVASTRA", "Prasvastra", "🎯", Category.CERTAIN,
+        Weapon("PRASVASTRA", "Prasvastra", "🎯", Category.CERTAIN, 1400,
             "The grandsire's never-failing celestial missile."),
-        Weapon("SHAKTI", "Shakti Spear", "🔱", Category.CERTAIN,
+        Weapon("SHAKTI", "Shakti Spear", "🔱", Category.CERTAIN, 1300,
             "The thrown spear of certain death, taught to every maharatha."),
+        Weapon("BHALLA", "The Iron Bhalla", "🗡️", Category.CERTAIN, 1200,
+            "The plain iron spear-thrust of certain aim — every warrior's first lesson before any astra is granted."),
 
         // --- Supreme astras (answer only their own kind) ---
-        Weapon("PASHUPATASTRA", "Pashupatastra", "🕉️", Category.SUPREME,
+        Weapon("PASHUPATASTRA", "Pashupatastra", "🕉️", Category.SUPREME, 2500,
             "Shiva's personal weapon, granted to Arjuna after his penance. Supreme among destructive astras."),
-        Weapon("BRAHMASTRA", "Brahmastra", "✴️", Category.SUPREME,
+        Weapon("BRAHMASTRA", "Brahmastra", "✴️", Category.SUPREME, 2100,
             "Brahma's weapon of absolute destruction. Answers only another supreme astra."),
-        Weapon("BRAHMASHIRSHA", "Brahmashirsha Astra", "💫", Category.SUPREME,
+        Weapon("BRAHMASHIRSHA", "Brahmashirsha Astra", "💫", Category.SUPREME, 2400,
             "The four-headed crown of Brahma's weapons, capable of ending creation itself."),
-        Weapon("BHARGAVASTRA", "Bhargavastra", "🔅", Category.SUPREME,
+        Weapon("BHARGAVASTRA", "Bhargavastra", "🔅", Category.SUPREME, 2000,
             "Parashurama's own weapon, of Bhargava's line — his pupils Karna and Drona alone command it."),
-        Weapon("NARAYANASTRA", "Narayanastra", "🔵", Category.SUPREME,
+        Weapon("NARAYANASTRA", "Narayanastra", "🔵", Category.SUPREME, 1800,
             "Krishna's clan-weapon, which answers only total surrender — or its own kind."),
-        Weapon("VAISHNAVASTRA", "Vaishnastra", "💠", Category.SUPREME,
+        Weapon("RUDRASTRA", "Rudrastra", "🌀", Category.SUPREME, 1600,
+            "Rudra's lesser astra — terrible in wrath, though not of Brahma's own line."),
+        Weapon("VAISHNAVASTRA", "Vaishnastra", "💠", Category.SUPREME, 1900,
             "Vishnu's own discus-boon, held by Bhagadatta of Pragjyotisha."),
     )
 
@@ -111,51 +117,51 @@ object Warriors {
         Warrior("Yudhishthira", Army.PANDAVA, "⚖️", "The just king, never once a liar by intent",
             "Survived the war and ruled the Kurus as king",
             null,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "PRASVASTRA", "NARAYANASTRA")),
         Warrior("Bhima", Army.PANDAVA, "🔨", "Vrikodara, terror of the mace",
             "Survived the war, having felled every oath he swore",
             null,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "PRASVASTRA", "BRAHMASTRA")),
         Warrior("Nakula", Army.PANDAVA, "🐎", "Master of swords and horses",
             "Survived the war",
             null,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "PRASVASTRA", "RUDRASTRA")),
         Warrior("Sahadeva", Army.PANDAVA, "🌟", "Wisest of the twins, knower of fates",
             "Survived the war",
             null,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "PRASVASTRA", "RUDRASTRA")),
         Warrior("Abhimanyu", Army.PANDAVA, "🌀", "Who broke the Chakravyuha at sixteen",
             "Trapped in the Chakravyuha and slain by six maharathas in defiance of fair war",
             13,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Ghatotkacha", Army.PANDAVA, "🌙", "Rakshasa son of Bhima, master of maya",
             "Fell in the night battle to Karna's once-only Vasavi Shakti",
             14,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Satyaki", Army.PANDAVA, "🪶", "The Yadava who stood by the Pandavas",
             "Survived the war, unbowed to the last day",
             null,
-            listOf("SARANGA", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("SARANGA", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "NARAYANASTRA")),
         Warrior("Dhrishtadyumna", Army.PANDAVA, "🔥", "Born of fire to end Drona",
             "Slain by Ashwatthama in the night raid after the last day",
             18,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Shikhandi", Army.PANDAVA, "🛡️", "The answer to Bhishma's vow",
             "Slain by Ashwatthama in the night raid after the last day",
             18,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "BHALLA", "NARAYANASTRA")),
         Warrior("Drupada", Army.PANDAVA, "👑", "King of Panchala",
             "Slain by Drona on the fifteenth day",
             15,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Virata", Army.PANDAVA, "🐄", "King of the Matsyas, Arjuna's father-in-law",
             "Slain by Drona on the fifteenth day",
             15,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("KING_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Yuyutsu", Army.PANDAVA, "⚖️", "Dhritarashtra's son who chose dharma",
             "Survived the war, the son who chose dharma",
             null,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "NARAYANASTRA")),
 
         // ---------------- Kaurava side (12) ----------------
         Warrior("Bhishma", Army.KAURAVA, "👴", "The grandsire, invincible while he chooses to live",
@@ -173,7 +179,7 @@ object Warriors {
         Warrior("Duryodhana", Army.KAURAVA, "👑", "The mace-master king of the Kauravas",
             "Felled by Bhima's mace in the last duel by the lake",
             18,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "SHAKTI", "BRAHMASTRA")),
+            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "BHALLA", "RUDRASTRA")),
         Warrior("Ashwatthama", Army.KAURAVA, "💎", "The immortal son of Drona",
             "Survived the war, cursed to wander the ages",
             null,
@@ -189,11 +195,11 @@ object Warriors {
         Warrior("Vikarna", Army.KAURAVA, "🤍", "The Kaurava brother who spoke for Draupadi",
             "Slain by Bhima in the mace battle of the last day",
             18,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("KING_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "BHALLA", "NARAYANASTRA")),
         Warrior("Shalya", Army.KAURAVA, "🐂", "King of Madra, finest charioteer alive",
             "Slain by Yudhishthira on the last day",
             18,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "SHAKTI", "BRAHMASTRA")),
+            listOf("KING_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "GADA", "SHAKTI", "RUDRASTRA")),
         Warrior("Bhagadatta", Army.KAURAVA, "🐘", "Lord of Pragjyotisha on Supratika",
             "Felled on the eighth day and released from the war with honor",
             8,
@@ -201,11 +207,11 @@ object Warriors {
         Warrior("Kritavarma", Army.KAURAVA, "🔵", "The Yadava who sided with Duryodhana",
             "Survived the war",
             null,
-            listOf("SARANGA", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "NARAYANASTRA")),
+            listOf("SARANGA", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
         Warrior("Jayadratha", Army.KAURAVA, "🔒", "Whom Shiva blessed for a single day",
             "Slain by Arjuna's arrow before the true sunset, the vow fulfilled",
             14,
-            listOf("CELESTIAL_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "BRAHMASTRA")),
+            listOf("KING_BOW", "AGNEYASTRA", "VARUNASTRA", "VAYAVASTRA", "NAGASTRA", "VAJRA", "SHAKTI", "RUDRASTRA")),
     )
 
     private val byName = ALL.associateBy { it.name }
@@ -2862,4 +2868,14 @@ object GameData {
             ),
         )),
     )
+
+    /** The greatest score this commander can reach across the days fate allows them. */
+    fun maxPossibleFor(warrior: Warrior): Int =
+        days.take(warrior.fallsOnDay ?: days.size).sumOf { day ->
+            day.scenes.sumOf { scene ->
+                warrior.weapons.map { Armory.of(it) }
+                    .filter { it.category == scene.required }
+                    .maxOf { it.points }
+            }
+        }
 }

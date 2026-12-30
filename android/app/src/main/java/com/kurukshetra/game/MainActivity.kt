@@ -104,8 +104,6 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
     var leaderboard by remember { mutableStateOf(loadLeaderboard(hallPrefs)) }
     var victoryScore by remember { mutableIntStateOf(0) }
 
-    val maxPossible = remember { GameData.days.sumOf { it.scenes.size } * 1000 }
-
     fun makeEngine(warrior: Warrior): GameEngine =
         GameEngine(warrior).apply {
             bankedScore = banked
@@ -241,7 +239,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
 
         AppScreen.VICTORY -> VictoryScreen(
             totalScore = victoryScore,
-            maxPossible = maxPossible,
+            maxPossible = engine?.let { GameData.maxPossibleFor(it.warrior) } ?: 0,
             onRestart = {
                 engine = null
                 screen = AppScreen.CHARACTER_SELECT

@@ -17,8 +17,10 @@ war, one level per day, all 18 days of Kurukshetra.
 - **Weapon options are never shown.** Your remaining arsenal is dealt as
   **face-down cards**; you flip one — a **random draw** from your character's
   weapon list. Only after the flip do you learn what you drew.
-- **Right kind of weapon:** +1000 points, and the weapon is (re-)added to the
-  arsenal.
+- **Right kind of weapon:** points equal to the **complexity of the weapon
+  fate dealt you** (everyday archery 550–800; elemental astras 900–1,000;
+  Vajra/Gada 1,250; certain-strike weapons 1,200–1,600; supreme astras
+  1,600–2,500), and the weapon is (re-)added to the arsenal.
 - **Wrong draw:** 0 points and the weapon is **removed**. You're prompted to
   **restart the day** or **continue without it**.
 - **A commander never dies from a first strike** — unless every weapon has
@@ -28,10 +30,14 @@ war, one level per day, all 18 days of Kurukshetra.
   Fame and resets to zero for a fresh run — or (b) you **die on any day**, in
   which case the points are recorded once in the Hall of Fame and
   **automatically reset to zero**.
-- **Every day now holds 24 encounters — 18 × 24 = 432 scenes**; 1000 points
-  each; **432,000 maximum**. There is no per-day cap: a player keeps fighting
-  the day's events, accumulating points, until they are killed (the arsenal
-  runs empty) or survive beyond the 18th day.
+- **Every day now holds 24 encounters — 18 × 24 = 432 scenes**. There is no
+  per-day cap: a player keeps fighting the day's events, accumulating points,
+  until they are killed (the arsenal runs empty) or survive beyond the 18th
+  day. Scores are **complexity-weighted per weapon and per opponent**, so the
+  flat ceiling is gone: only the commander who fells the most opponents and
+  architects the Pandava victory — **Arjuna** — can reach the game's maximum
+  (**431,600**). Every other commander's ceiling is lower, and every commander
+  who falls before Day 18 caps below every survivor.
 
 ### Scenes per day
 
@@ -45,16 +51,53 @@ A player may fight only up to their commander's fate day; on that day the run
 ends with the commander's historical end (opponents decided by the day of the
 war), the score is sung once in the Hall of Fame, and the points reset.
 
+**Weapon complexity ladder** (points for a correct draw):
+
+| Tier | Weapons (points) |
+|---|---|
+| Everyday archery | King's War Bow 550, Celestial Bow 600, Saranga 620, Vijaya 630, **Gandiva 800** |
+| Elemental astras | Agneyastra 900, Vayavyastra 900, Varunastra 1,000, Nagastra 1,000 |
+| Armor-breaking force | Vajra 1,250, Gada 1,250 |
+| Certain strike | Bhalla 1,200, Shakti 1,300, Prasvastra 1,400, Vasavi Shakti 1,500, **Anjalika 1,600** |
+| Supreme astras | Rudrastra 1,600, Narayanastra 1,800, Vaishnavastra 1,900, Bhargavastra 2,000, Brahmastra 2,100, Brahmashirsha 2,400, **Pashupatastra 2,500** |
+
+**Highest possible score per commander** (best draw in every scene, across the
+days fate allows). The ten survivors, in descending order — only Arjuna, the
+war's architect, holds the maximum:
+
+| # | Commander | Fights | Highest possible score |
+|---|---|---|---|
+| 1 | **Arjuna** — the architect of the victory | Days 1–18 | **431,600** |
+| 2 | Bhima | Days 1–18 | 387,400 |
+| 3 | Ashwatthama | Days 1–18 | 386,900 |
+| 4 | Satyaki | Days 1–18 | 385,620 |
+| 5 | Yudhishthira | Days 1–18 | 385,000 |
+| 6 | Kripa | Days 1–18 | 384,500 |
+| 7 | Kritavarma | Days 1–18 | 384,020 |
+| 8 | Nakula | Days 1–18 | 383,400 |
+| 8 | Sahadeva | Days 1–18 | 383,400 (the twins are equals) |
+| 10 | Yuyutsu | Days 1–18 | 382,100 |
+
+And every commander the epic claims before the last day caps strictly below
+every survivor — the later the fall, the higher the ceiling:
+
 | Commander | Fights | Highest possible score |
 |---|---|---|
-| Arjuna, Yudhishthira, Bhima, Nakula, Sahadeva, Satyaki, Yuyutsu, Ashwatthama, Kripa, Kritavarma | Days 1–18 | **432,000** |
-| Duryodhana, Vikarna, Shalya, Dhrishtadyumna, Shikhandi | Days 1–18 (fall at its end) | **432,000** |
-| Karna, Duhshasana | Days 1–17 | 408,000 |
-| Drona, Drupada, Virata | Days 1–15 | 360,000 |
-| Ghatotkacha, Jayadratha | Days 1–14 | 336,000 |
-| Abhimanyu | Days 1–13 | 312,000 |
-| Bhishma | Days 1–10 (felled behind Shikhandi's shield) | 240,000 |
-| Bhagadatta | Days 1–8 | 192,000 |
+| Dhrishtadyumna | Days 1–18 (falls at its end) | 380,500 |
+| Shikhandi | Days 1–18 (falls at its end) | 379,200 |
+| Duryodhana | Days 1–18 (falls at its end) | 377,600 |
+| Shalya | Days 1–18 (falls at its end) | 371,700 |
+| Vikarna | Days 1–18 (falls at its end) | 370,400 |
+| Karna | Days 1–17 | 369,250 |
+| Duhshasana | Days 1–17 | 358,750 |
+| Drona | Days 1–15 | 313,650 |
+| Drupada | Days 1–15 | 312,050 |
+| Virata | Days 1–15 | 304,450 |
+| Ghatotkacha | Days 1–14 | 289,100 |
+| Jayadratha | Days 1–14 | 281,900 |
+| Abhimanyu | Days 1–13 | 268,250 |
+| Bhishma | Days 1–10 (felled behind Shikhandi's shield) | 207,500 |
+| Bhagadatta | Days 1–8 | 164,750 |
 
 ### Duration (Arjuna, maximum run)
 

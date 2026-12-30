@@ -185,6 +185,11 @@ fun CharacterSelectScreen(currentName: String?, onConfirm: (Warrior) -> Unit, on
                         color = WarCrimson, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                     )
                     Text(w.fate, color = Color(0xFF6D4C41), fontSize = 11.sp)
+                    Text(
+                        "Peak glory: \u2b50 ${GameData.maxPossibleFor(w)} points" +
+                            if (w.fallsOnDay == null) "" else " (Days 1\u2013${w.fallsOnDay})",
+                        color = WarInk, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                    )
                     Spacer(Modifier.height(6.dp))
                     Text(
                         "Weapon list (drawn blind as face-down cards):",
@@ -233,7 +238,7 @@ fun WelcomeScreen(onPlayFree: () -> Unit, onSubscribe: () -> Unit) {
                     "⚔️ Fight all 18 days of the Mahabharata war",
                     "🛡️ Play as any of 25 heroes — Pandava or Kaurava",
                     "🎴 No weapon options are shown — flip a face-down card and let fate draw your weapon",
-                    "✅ The right kind of weapon: +1000 points, weapon re-armed",
+                    "✅ The right kind of weapon: points equal to its complexity (an everyday bow wins little; Pashupatastra wins much), re-armed",
                     "❌ A wrong draw: 0 points, and that weapon is LOST",
                     "⏳ Every commander's fate is fixed — Bhishma fights only until Day 10, Abhimanyu until Day 13, Karna until Day 17…",
                     "🏆 Your points live for your whole life in the war — fall, and they reset to zero",
@@ -506,7 +511,7 @@ fun BattleScreen(
                     if (engine.phase == Phase.VICTORY) onVictory()
                 }) { Text("Onward!") }
             },
-            title = { Text("✅ +1000 points!", fontWeight = FontWeight.Black) },
+            title = { Text("✅ +${drawn?.points ?: 0} points!", fontWeight = FontWeight.Black) },
             text = {
                 Column {
                     Text("${drawn?.symbol ?: ""} You drew ${drawn?.name ?: "?"} — the right kind of weapon for this moment.")

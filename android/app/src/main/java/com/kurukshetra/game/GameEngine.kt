@@ -16,9 +16,13 @@ enum class Phase { SCENE, CORRECT, WRONG_CHOICE, DEAD, DAY_COMPLETE, VICTORY, FA
  *    categories, so every scene is answerable).
  *  - Weapon options are NEVER shown. The remaining arsenal is presented as
  *    face-down cards; flipping one is a RANDOM DRAW from the character's list.
- *  - Correct draw (the weapon's category answers the scene): +1000 points and
- *    the weapon is re-added to the arsenal (a lost weapon returns only by
- *    being drawn correctly).
+ *  - Correct draw (the weapon's category answers the scene): the weapon's
+ *    COMPLEXITY VALUE in points is awarded (Gandiva 800, Anjalika 1600,
+ *    Pashupatastra 2500...) and the weapon is re-added to the arsenal (a
+ *    lost weapon returns only by being drawn correctly). The maximum score
+ *    belongs to the war's architect alone: every commander's ceiling is
+ *    computed from the complexity of the weapons fate can deal them
+ *    (GameData.maxPossibleFor).
  *  - Wrong draw: 0 points and the weapon is REMOVED. The player is prompted
  *    to restart the day or continue without it.
  *  - A commander never dies from a first strike — UNLESS the arsenal is empty
@@ -45,6 +49,7 @@ class GameEngine(val warrior: Warrior) {
     }
 
     val totalScore: Int get() = bankedScore + dayScore
+    val maxPossible: Int get() = GameData.maxPossibleFor(warrior)
     val currentDay: Day get() = GameData.days[dayIndex]
     val sceneCount: Int get() = currentDay.scenes.size
     val scene: Scene get() = currentDay.scenes[sceneIndex]
@@ -59,8 +64,8 @@ class GameEngine(val warrior: Warrior) {
         if (phase != Phase.SCENE) return
         lastDrawn = weapon
         if (weapon.category == scene.required) {
-            // +1000 and the weapon returns to (or stays in) the arsenal.
-            dayScore += 1000
+            // +weapon complexity points, and the weapon returns to (or stays in) the arsenal.
+            dayScore += weapon.points
             if (!owned(weapon.id)) arsenal.add(weapon)
             correctFlash = scene.lore
             phase = Phase.CORRECT
