@@ -142,6 +142,7 @@ fun LoginScreen(
         if (err == null) onLoggedIn()
     }
 
+    AuthScaffold(title = "Welcome Back", subtitle = "Sign in to return to the war") {
         OutlinedTextField(
             value = email, onValueChange = { email = it },
             label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
