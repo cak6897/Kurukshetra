@@ -27,7 +27,9 @@ import com.kurukshetra.game.GameAudio
 import com.kurukshetra.game.GameData
 import com.kurukshetra.game.GameEngine
 import com.kurukshetra.game.Phase
+import com.kurukshetra.game.RunStore
 import com.kurukshetra.game.Warriors
+import com.kurukshetra.game.BuildConfig
 import com.kurukshetra.game.Weapon
 import com.kurukshetra.game.Warrior
 
@@ -194,11 +196,7 @@ fun CharacterSelectScreen(currentName: String?, onConfirm: (Warrior) -> Unit, on
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Weapon list (drawn blind as face-down cards):",
-                        color = WarInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        w.weapons.joinToString(" · ") { Armory.of(it).name },
+                        "${w.weapons.size} weapons in the quiver — drawn blind as face-down cards; you know each weapon only after it lands.",
                         color = Color(0xFF4E342E), fontSize = 11.sp,
                     )
                 }
@@ -341,6 +339,7 @@ fun DayMapScreen(
     onChangeWarrior: () -> Unit,
     onSignOut: () -> Unit,
 ) {
+    var showSettings by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxSize()
@@ -403,10 +402,38 @@ fun DayMapScreen(
             }
         }
         Spacer(Modifier.height(20.dp))
-        TextButton(onClick = onSignOut) {
-            Text("Sign out", color = Color(0xFFB0A8A0), fontSize = 12.sp)
+        TextButton(onClick = { showSettings = true }) {
+            Text("⚙️ Settings", color = Color(0xFFB0A8A0), fontSize = 12.sp)
         }
         Spacer(Modifier.height(12.dp))
+    }
+
+    if (showSettings) {
+        AlertDialog(
+            onDismissRequest = { showSettings = false },
+            confirmButton = {
+                TextButton(onClick = { showSettings = false }) { Text("Close") }
+            },
+            title = { Text("⚙️ Settings", fontWeight = FontWeight.Black) },
+            text = {
+                Column {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("War audio", fontSize = 14.sp)
+                        SoundToggle()
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text("Version ${BuildConfig.VERSION_NAME}", fontSize = 12.sp, color = Color(0xFF6D4C41))
+                    Spacer(Modifier.height(12.dp))
+                    TextButton(onClick = onSignOut) {
+                        Text("Sign out", color = WarCrimson)
+                    }
+                }
+            },
+        )
     }
 }
 
@@ -445,6 +472,12 @@ fun BattleScreen(
             Phase.FALLEN -> GameAudio.fate()
             else -> {}
         }
+    }
+    // Mid-run persistence: snapshot the live state whenever a fresh scene is
+    // on screen, so a process death resumes exactly here (never mid-draw).
+    val runCtx = LocalContext.current
+    LaunchedEffect(engine.dayIndex, engine.sceneIndex, engine.arsenal.size, engine.bankedScore, engine.dayScore) {
+        if (engine.phase == Phase.SCENE) RunStore.save(runCtx, engine)
     }
 
     // Face-down deck: reshuffled per scene and whenever the arsenal changes.
@@ -657,7 +690,7 @@ fun DayCompleteScreen(engine: GameEngine, onNext: () -> Unit, onMap: () -> Unit)
         Text("🌅", fontSize = 56.sp)
         Text("Day ${engine.currentDay.day} is won!", color = WarGold, fontSize = 24.sp, fontWeight = FontWeight.Black)
         Spacer(Modifier.height(8.dp))
-        Text("Day score: ${engine.dayScore}", color = WarCream, fontSize = 16.sp)
+        Text("Day score: ${engine.lastDayScore}", color = WarCream, fontSize = 16.sp)
         Text("Lifetime total: ⭐ ${engine.totalScore}", color = WarCream, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Text("Arsenal restored for the next dawn.", color = Color(0xFFB0C4DE), fontSize = 13.sp)
         Spacer(Modifier.height(20.dp))

@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.sp
 import com.kurukshetra.game.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -54,14 +56,30 @@ fun SceneArt(day: Int, sceneIndex: Int, arjunaLabel: String, opponentLabel: Stri
     var remote by remember(day, sceneIndex) { mutableStateOf<Bitmap?>(null) }
     LaunchedEffect(day, sceneIndex) {
         withContext(Dispatchers.IO) {
+            // 1) disk cache — a scene is downloaded once per install, never again
             try {
+                val cacheFile = File(ctx.cacheDir, "kk_art/day${day}_scene${sceneIndex}.jpg")
+                if (cacheFile.exists()) {
+                    BitmapFactory.decodeFile(cacheFile.absolutePath)?.let {
+                        remote = it
+                        return@withContext
+                    }
+                }
+                // 2) network, then cache
                 val url = URL("${BuildConfig.IMAGE_BASE_URL}/day${day}_scene${sceneIndex}.jpg")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.connectTimeout = 4000
                 conn.readTimeout = 6000
                 conn.connect()
                 if (conn.responseCode == 200) {
-                    remote = BitmapFactory.decodeStream(conn.inputStream)
+                    val bmp = BitmapFactory.decodeStream(conn.inputStream)
+                    if (bmp != null) {
+                        remote = bmp
+                        cacheFile.parentFile?.mkdirs()
+                        FileOutputStream(cacheFile).use { out ->
+                            bmp.compress(Bitmap.CompressFormat.JPEG, 80, out)
+                        }
+                    }
                 }
                 conn.disconnect()
             } catch (_: Exception) { /* fall back to procedural art */ }
@@ -127,7 +145,7 @@ private fun ProceduralSceneArt(day: Int, arjunaLabel: String, opponentLabel: Str
             Text(opponentSymbol, fontSize = 48.sp)
             Spacer(Modifier.height(6.dp))
             Text(
-                "⚔️  ARJUNA  vs  $opponentLabel  ⚔️",
+                "⚔️  ${arjunaLabel.uppercase()}  vs  $opponentLabel  ⚔️",
                 color = Color(0xFFFFF8E1),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,

@@ -194,6 +194,34 @@ Every scene now plays with a complete audio bed — all sounds are bundled in
 - Sound can be muted with the 🔊/🔇 toggle on the day map or in battle; the
   choice persists. (~2.8 MB added to the APK.)
 
+## Robustness & store-readiness (v1.9.0)
+
+- **Score integrity:** the day-complete screen no longer double-counts the
+  day's points (banking zeroes `dayScore`; `lastDayScore` keeps the display).
+- **Every commander renders correctly** in the offline fallback art (the
+  label was hardcoded to Arjuna).
+- **Crash-proof day map:** the persisted commander name is resolved with a
+  guarded lookup — stale preferences can never crash the app.
+- **Scene art is cached on disk** (`cacheDir/kk_art`): each scene downloads
+  once per install, then plays offline instantly — no re-fetching, no
+  fallback flash.
+- **Mid-run persistence:** the live day/scene/score/arsenal snapshot is
+  saved at every scene; a process death mid-battle resumes exactly where
+  the war left off instead of restarting the day.
+- **R8 minification + resource shrinking** on release builds (with keep
+  rules for Play Billing), hardening the paywall against tampering.
+- **Real launcher icon:** adaptive icon (golden dharma chakra on crimson)
+  across all densities + `docs/play-store-icon-512.png` for the listing.
+- **Unit tests in CI:** JVM tests lock the game contract (18 days × 432
+  scenes, arsenal category coverage, Arjuna's unique maximum, survivors >
+  fallers, fate-day, death-on-disarm, snapshot round-trip) —
+  `gradle testDebugUnitTest` gates every push.
+- **Audio focus:** ambience ducks for phone calls and pauses on permanent
+  focus loss; a ⚙️ Settings dialog on the day map centralizes war audio,
+  sign-out, and version info.
+- **The quiver stays blind everywhere:** character select shows only the
+  weapon count — names are never revealed, in or out of battle.
+
 ## Build
 
 ```bash

@@ -202,10 +202,18 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
             totalScore = banked,
             entitled = entitled,
             onDay = { index ->
-                val w = Warriors.of(warriorName ?: "Arjuna")
+                // Guarded lookup: stale prefs must never crash the map.
+                val w = (warriorName ?: "Arjuna").let { name ->
+                    runCatching { Warriors.of(name) }.getOrElse { Warriors.of("Arjuna") }
+                }
                 engine = GameEngine(w).apply {
                     bankedScore = banked
-                    restoreAt(index)
+                    // Resume a mid-day run (process death) when warrior + day match.
+                    val snap = RunStore.loadSnapshot(ctx)
+                    val savedDay = snap?.substringBefore('|')?.toIntOrNull()
+                    val resumed = snap != null && RunStore.loadWarrior(ctx) == w.name &&
+                        savedDay == index && restoreSnapshot(snap)
+                    if (!resumed) restoreAt(index)
                 }
                 screen = AppScreen.BATTLE
             },
@@ -241,6 +249,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
                         e.resetPoints()
                         maxUnlocked = 0
                         banked = 0
+                        RunStore.clear(ctx)
                         prefs.edit().putInt("max_unlocked", 0).putInt("banked", 0).apply()
                         screen = AppScreen.VICTORY
                     },
@@ -264,6 +273,7 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
                         )
                         e.resetPoints()
                         banked = 0
+                        RunStore.clear(ctx)
                         prefs.edit().putInt("banked", 0).apply()
                         engine = null
                         screen = AppScreen.CHARACTER_SELECT

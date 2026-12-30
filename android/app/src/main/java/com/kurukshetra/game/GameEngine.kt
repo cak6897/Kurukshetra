@@ -38,6 +38,7 @@ class GameEngine(val warrior: Warrior) {
     var sceneIndex by mutableIntStateOf(0)
     var bankedScore by mutableIntStateOf(0)       // lifetime points carried through the run
     var dayScore by mutableIntStateOf(0)
+    var lastDayScore by mutableIntStateOf(0)      // the day's points as banked (day-complete screen)
     var phase by mutableStateOf(Phase.SCENE)
     var lastDrawn by mutableStateOf<Weapon?>(null) // the card the player flipped (revealed)
     var lastWrong by mutableStateOf<Weapon?>(null)
@@ -90,18 +91,21 @@ class GameEngine(val warrior: Warrior) {
             sceneIndex += 1
             phase = Phase.SCENE
         } else {
+            // Bank the day's points and zero dayScore IMMEDIATELY, so
+            // totalScore never double-counts the day on the day-complete
+            // screen. lastDayScore keeps it for display.
+            lastDayScore = dayScore
             bankedScore += dayScore
+            dayScore = 0
             val fateDay = warrior.fallsOnDay
             if (fateDay != null && fateDay == dayIndex + 1) {
                 // The epic ordains this commander's end on this very day
                 // (Bhishma on Day 10, Abhimanyu on Day 13, Karna on Day 17...).
                 // The run ends here no matter how full the quiver is.
-                dayScore = 0
                 phase = Phase.FALLEN
             } else if (dayIndex + 1 < GameData.days.size) {
                 phase = Phase.DAY_COMPLETE
             } else {
-                dayScore = 0 // avoid double-counting in totalScore on the victory screen
                 phase = Phase.VICTORY
             }
         }
@@ -146,6 +150,47 @@ class GameEngine(val warrior: Warrior) {
     fun resetPoints() {
         bankedScore = 0
         dayScore = 0
+        lastDayScore = 0
+    }
+
+    // ---------------------------------------------------- mid-run persistence
+
+    /**
+     * Serialize the live mid-day state (RunStore): day, scene, scores, and
+     * which of the commander's weapons survive. Restorable after process
+     * death so the war resumes exactly where the player left it.
+     */
+    fun snapshot(): String = listOf(
+        dayIndex, sceneIndex, dayScore, bankedScore,
+        warrior.weapons.joinToString(",") { if (owned(it)) "1" else "0" },
+    ).joinToString("|")
+
+    /** Restore a [snapshot]. Returns false (state untouched) if invalid. */
+    fun restoreSnapshot(s: String): Boolean {
+        val p = s.split("|")
+        if (p.size != 5) return false
+        val d = p[0].toIntOrNull() ?: return false
+        val sc = p[1].toIntOrNull() ?: return false
+        val ds = p[2].toIntOrNull() ?: return false
+        val bs = p[3].toIntOrNull() ?: return false
+        val flags = p[4].split(",")
+        if (flags.size != warrior.weapons.size) return false
+        val day = d.coerceIn(0, GameData.days.size - 1)
+        if (warrior.fallsOnDay != null && day + 1 > warrior.fallsOnDay) return false
+        val scIdx = sc.coerceIn(0, GameData.days[day].scenes.size - 1)
+        val kept = warrior.weapons.filterIndexed { i, _ -> flags[i] == "1" }
+        if (kept.isEmpty()) return false // a disarmed snapshot is not a playable state
+        dayIndex = day
+        sceneIndex = scIdx
+        dayScore = ds
+        bankedScore = bs
+        arsenal.clear()
+        arsenal.addAll(kept.map { Armory.of(it) })
+        lastDrawn = null
+        lastWrong = null
+        correctFlash = null
+        phase = Phase.SCENE
+        return true
     }
 
     private fun restoreFullArsenal() {

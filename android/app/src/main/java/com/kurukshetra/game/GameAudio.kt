@@ -3,6 +3,8 @@ package com.kurukshetra.game
 import android.content.Context
 import android.content.SharedPreferences
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.SoundPool
 
 /**
@@ -24,28 +26,67 @@ object GameAudio {
     private var prefs: SharedPreferences? = null
     private var soundOn = true
     private var ambientStream = 0
+    private var ambientDay = 0
+    private var focusRequest: AudioFocusRequest? = null
+    private var audioManager: AudioManager? = null
+
+    // Explicit resource map — no reflection (R8-safe).
+    private val resIds = mapOf(
+        "snd_conch" to R.raw.snd_conch,
+        "snd_bow" to R.raw.snd_bow,
+        "snd_fire" to R.raw.snd_fire,
+        "snd_water" to R.raw.snd_water,
+        "snd_wind" to R.raw.snd_wind,
+        "snd_serpent" to R.raw.snd_serpent,
+        "snd_thunder" to R.raw.snd_thunder,
+        "snd_certain" to R.raw.snd_certain,
+        "snd_supreme" to R.raw.snd_supreme,
+        "snd_correct" to R.raw.snd_correct,
+        "snd_wrong" to R.raw.snd_wrong,
+        "snd_death" to R.raw.snd_death,
+        "snd_victory" to R.raw.snd_victory,
+        "snd_horn" to R.raw.snd_horn,
+        "amb_dawn" to R.raw.amb_dawn,
+        "amb_noon" to R.raw.amb_noon,
+        "amb_dusk" to R.raw.amb_dusk,
+        "amb_twilight" to R.raw.amb_twilight,
+        "amb_night" to R.raw.amb_night,
+    )
+
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -> stopAmbient()
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> pool?.pause(ambientStream)
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK ->
+                pool?.setVolume(ambientStream, 0.12f, 0.12f)
+            AudioManager.AUDIOFOCUS_GAIN -> {
+                pool?.setVolume(ambientStream, 0.45f, 0.45f)
+                pool?.resume(ambientStream)
+            }
+        }
+    }
 
     fun init(ctx: Context) {
         if (pool != null) return
         prefs = ctx.getSharedPreferences("kk_progress", Context.MODE_PRIVATE)
         soundOn = !prefs!!.getBoolean("sound_off", false)
+        audioManager = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            .setOnAudioFocusChangeListener(focusListener)
+            .build()
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_GAME)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
         val p = SoundPool.Builder().setMaxStreams(6).setAudioAttributes(attrs).build()
         pool = p
-        val names = listOf(
-            "snd_conch", "snd_bow", "snd_fire", "snd_water", "snd_wind",
-            "snd_serpent", "snd_thunder", "snd_certain", "snd_supreme",
-            "snd_correct", "snd_wrong", "snd_death", "snd_victory", "snd_horn",
-            "amb_dawn", "amb_noon", "amb_dusk", "amb_twilight", "amb_night",
-        )
-        val res = R.raw::class.java.fields
-        for (n in names) {
-            val id = res.firstOrNull { it.name == n }?.getInt(null) ?: continue
-            sounds[n] = p.load(ctx, id, 1)
-        }
+        for ((name, id) in resIds) sounds[name] = p.load(ctx, id, 1)
     }
 
     fun muted(): Boolean = !soundOn
@@ -84,6 +125,7 @@ object GameAudio {
     /** Loop the ambience for a war day, chosen by its light phase. */
     fun ambient(day: Int) {
         stopAmbient()
+        ambientDay = day
         val name = when (day) {
             in 1..4 -> "amb_dawn"
             in 5..10 -> "amb_noon"
@@ -92,6 +134,7 @@ object GameAudio {
             else -> "amb_night"
         }
         if (!soundOn) return
+        audioManager?.requestAudioFocus(focusRequest!!)
         val id = sounds[name] ?: return
         ambientStream = pool?.play(id, 0.45f, 0.45f, 0, -1, 1f) ?: 0
     }
@@ -100,6 +143,7 @@ object GameAudio {
         if (ambientStream != 0) {
             pool?.stop(ambientStream)
             ambientStream = 0
+            audioManager?.abandonAudioFocusRequest(focusRequest!!)
         }
     }
 

@@ -12,8 +12,8 @@ android {
         applicationId = "com.kurukshetra.game"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.8.0"
+        versionCode = 10
+        versionName = "1.9.0"
         // Base URL for AI-generated scene images (see README). Bundled
         // drawables take priority; the procedural art is the final fallback.
         buildConfigField("String", "IMAGE_BASE_URL", "\"${System.getenv("KK_IMAGE_BASE_URL") ?: "https://raw.githubusercontent.com/cak6897/kurukshetra/main/images"}\"")
@@ -21,8 +21,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     buildFeatures {
@@ -47,4 +48,5 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("com.android.billingclient:billing-ktx:7.1.1")
+    testImplementation("junit:junit:4.13.2")
 }
