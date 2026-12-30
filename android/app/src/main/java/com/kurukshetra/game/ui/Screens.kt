@@ -479,7 +479,14 @@ fun BattleScreen(
     // Mid-run persistence: snapshot the live state whenever a fresh scene is
     // on screen, so a process death resumes exactly here (never mid-draw).
     val runCtx = LocalContext.current
-    LaunchedEffect(engine.dayIndex, engine.sceneIndex, engine.arsenal.size, engine.bankedScore, engine.dayScore) {
+    LaunchedEffect(
+        engine.dayIndex,
+        engine.sceneIndex,
+        engine.arsenal.size,
+        engine.bankedScore,
+        engine.dayScore,
+        engine.phase,
+    ) {
         if (engine.phase == Phase.SCENE) RunStore.save(runCtx, engine)
     }
 
