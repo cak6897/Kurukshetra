@@ -118,17 +118,36 @@ face-down card, read the reveal) ≈ **6 hours of play**, naturally split across
   (`BillingManager.checkEntitlement()`); entitlement is authoritative from
   Google Play, with a cached flag for offline starts.
 
-## Player accounts (device-local)
+## Player accounts (device-local, device-locked)
 
 - On first launch the player **creates an account**: email, password (min 6
   characters), and a security question + answer.
 - Passwords are **never stored** — only a PBKDF2 hash (120,000 rounds,
   per-account random salt). The account lives entirely on the device; no
   server, no network, nothing leaves the phone.
+- **Accounts are locked to the device they were created on.** The account is
+  bound to the device's ANDROID_ID at registration; login, session
+  validation, and password recovery all verify the binding and refuse on any
+  other device. Auto-backup is disabled (`allowBackup=false`), so the
+  preferences file cannot migrate accounts or purchases to a new phone via
+  cloud backup or device-to-device transfer either.
 - **Lost password:** the "Forgot password?" flow verifies the registered
-  email (step 1) and the security answer (step 2), then sets a new password.
+  email (step 1) and the security answer (step 2), then sets a new password —
+  on the original device only.
 - A session persists across launches until the player taps **Sign out** on
-  the day map.
+  the day map. (A factory reset changes the device ID and retires the old
+  account — inherent to device binding.)
+
+## Payment enforcement
+
+- **No gameplay without payment.** The character select, day map, battle,
+  and day-complete screens are hard-gated: without a live entitlement the
+  app immediately falls back to the paywall — including mid-session, if Play
+  ever revokes the purchase (refund/chargeback).
+- Entitlement is authoritative from Google Play and re-verified on every app
+  resume. The offline cache flag is itself device-bound: a copied cache
+  grants nothing on another device.
+- One-time purchase `kurukshetra_lifetime_299` (₹299) — see Revenue above.
 
 ## AI-generated scene images
 

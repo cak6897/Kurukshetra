@@ -38,6 +38,7 @@ class BillingManager(
         const val LIFETIME_IAP_ID = "kurukshetra_lifetime_299"
         private const val PREFS = "kk_billing"
         private const val KEY_ENTITLED = "entitled"
+        private const val KEY_ENTITLED_DEVICE = "entitled_device"
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -135,12 +136,24 @@ class BillingManager(
         }
     }
 
-    fun cachedEntitlement(): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENTITLED, false)
+    /**
+     * Cached offline entitlement — valid ONLY on the device that earned it.
+     * A copied preferences file yields no free play on another device; the
+     * authoritative check is always Google Play (checkEntitlement), which
+     * itself only reports purchases of the signed-in Google account.
+     */
+    fun cachedEntitlement(): Boolean {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return p.getBoolean(KEY_ENTITLED, false) &&
+            p.getString(KEY_ENTITLED_DEVICE, null) == Auth.deviceId(context)
+    }
 
     private fun setEntitled(value: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit().putBoolean(KEY_ENTITLED, value).apply()
+            .edit()
+            .putBoolean(KEY_ENTITLED, value)
+            .putString(KEY_ENTITLED_DEVICE, if (value) Auth.deviceId(context) else null)
+            .apply()
         onEntitlementChanged(value)
     }
 

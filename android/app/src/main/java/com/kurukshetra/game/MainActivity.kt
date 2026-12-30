@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +68,10 @@ class MainActivity : ComponentActivity() {
 
 private enum class AppScreen { LOGIN, REGISTER, FORGOT, HALL_OF_FAME, WELCOME, PAYWALL, CHARACTER_SELECT, MAP, BATTLE, DAY_COMPLETE, VICTORY }
 
+/** Every screen that touches the war itself requires the paid entitlement. */
+private val GAMEPLAY_SCREENS =
+    setOf(AppScreen.CHARACTER_SELECT, AppScreen.MAP, AppScreen.BATTLE, AppScreen.DAY_COMPLETE)
+
 // --------------------------------------------------- Leaderboard (top 5)
 
 private fun loadLeaderboard(prefs: SharedPreferences): List<LeaderboardEntry> =
@@ -101,15 +106,25 @@ fun KurukshetraApp(billing: BillingManager?, entitled: Boolean) {
     val hallPrefs = remember { ctx.getSharedPreferences("kk_leaderboard", Context.MODE_PRIVATE) }
 
     // Account gate first: register on a fresh install, sign in otherwise.
-    // After sign-in, the Hall of Fame is shown once per launch (login time).
+    // Sessions are device-bound — a copied account fails sessionValid here
+    // and at every login. After sign-in, the Hall of Fame is shown once per
+    // launch (login time).
     var screen by remember {
         mutableStateOf(
             when {
                 !Auth.hasAccount(ctx) -> AppScreen.REGISTER
-                !Auth.isLoggedIn(ctx) -> AppScreen.LOGIN
+                !Auth.sessionValid(ctx) -> AppScreen.LOGIN
                 else -> AppScreen.HALL_OF_FAME
             }
         )
+    }
+
+    // THE WAR IS PAID: no gameplay screen is ever reachable without the
+    // lifetime purchase. If entitlement is ever lost (Play revocation,
+    // refund, offline cache tamper) while on a gameplay screen, the player
+    // is thrown back to the paywall immediately.
+    LaunchedEffect(entitled, screen) {
+        if (!entitled && screen in GAMEPLAY_SCREENS) screen = AppScreen.PAYWALL
     }
     var maxUnlocked by remember { mutableIntStateOf(prefs.getInt("max_unlocked", 0)) }
     var banked by remember { mutableIntStateOf(prefs.getInt("banked", 0)) }
